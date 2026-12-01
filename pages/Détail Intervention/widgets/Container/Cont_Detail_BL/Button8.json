@@ -1,0 +1,68 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 26,
+  "boxShadow": "none",
+  "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+  "buttonVariant": "SECONDARY",
+  "disabledWhenInvalid": false,
+  "dynamicBindingPathList": [
+    {
+      "key": "buttonColor"
+    },
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "text"
+    },
+    {
+      "key": "isDisabled"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "isDisabled"
+    },
+    {
+      "key": "onClick"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "isDefaultClickDisabled": true,
+  "isDisabled": "{{ !Get_Detail_Intervention.data[0]?.ID_Machine }}",
+  "isLoading": false,
+  "isVisible": true,
+  "key": "bes6yy4gd0",
+  "labelStyle": "BOLD",
+  "labelTextSize": "1rem",
+  "leftColumn": 57,
+  "minWidth": 120,
+  "mobileBottomRow": 28,
+  "mobileLeftColumn": 48,
+  "mobileRightColumn": 64,
+  "mobileTopRow": 24,
+  "needsErrorInfo": false,
+  "onClick": "{{\n  showModal('modal_fichiers_machine');\n  Get_Fichiers_Machine.run();\n}}",
+  "originalBottomRow": 26,
+  "originalTopRow": 21,
+  "parentColumnSpace": 11.75,
+  "parentId": "a9ptcj2726",
+  "parentRowSpace": 10,
+  "placement": "CENTER",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": false,
+  "responsiveBehavior": "hug",
+  "rightColumn": 64,
+  "text": "{{ '📎 (' + (Get_Detail_Intervention.data[0]?.Nb_Fichiers || 0) + ')' }}",
+  "topRow": 21,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "gnpw885pwv",
+  "widgetName": "Button8"
+}

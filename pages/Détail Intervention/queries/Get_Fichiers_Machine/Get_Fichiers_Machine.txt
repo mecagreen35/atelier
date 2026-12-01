@@ -1,0 +1,11 @@
+SELECT
+  "ID_Fichier",
+  "Nom_Fichier",
+  "Type_Mime",
+  "Taille_Octets",
+  "Drive_File_ID",
+  "Lien_Apercu",
+  "Date_Ajout"
+FROM public."Fichiers_Machines"
+WHERE "ID_Machine" = {{ Get_Detail_Intervention.data[0]?.ID_Machine || '' }}
+ORDER BY "Date_Ajout" DESC;

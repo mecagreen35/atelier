@@ -1,0 +1,58 @@
+{
+  "allowedFileTypes": [],
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 5,
+  "boxShadow": "none",
+  "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+  "dynamicBindingPathList": [
+    {
+      "key": "buttonColor"
+    },
+    {
+      "key": "borderRadius"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "onFilesSelected"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onFilesSelected"
+    }
+  ],
+  "dynamicTyping": true,
+  "fileDataType": "Base64",
+  "files": [],
+  "isDefaultClickDisabled": true,
+  "isDisabled": false,
+  "isLoading": false,
+  "isRequired": false,
+  "isVisible": true,
+  "key": "5zuoo66y9j",
+  "label": "➕ Ajouter photos / fichiers",
+  "leftColumn": 31,
+  "maxFileSize": "50",
+  "maxNumFiles": "10",
+  "minWidth": 120,
+  "mobileBottomRow": 11,
+  "mobileLeftColumn": 15,
+  "mobileRightColumn": 31,
+  "mobileTopRow": 7,
+  "needsErrorInfo": false,
+  "onFilesSelected": "{{\n  (async () => {\n    const idMachine = Get_Detail_Intervention.data[0]?.ID_Machine;\n    const fichiers = FilePicker_detail_machine.files || [];\n    if (!idMachine || fichiers.length === 0) return;\n\n    try {\n      showAlert(`Envoi de ${fichiers.length} fichier(s) vers Google Drive...`, 'info');\n      for (const f of fichiers) {\n        await Upload_Fichier_Machine.run({\n          id_machine: idMachine,\n          nom_fichier: f.name,\n          type_mime: f.type,\n          taille_octets: f.size,\n          fichier_base64: f.data\n        });\n      }\n      await resetWidget('FilePicker_detail_machine', true);\n      await Get_Fichiers_Machine.run();\n      showAlert('Fichier(s) ajouté(s) avec succès !', 'success');\n    } catch (err) {\n      showAlert(\"Erreur lors de l'envoi : \" + (err.message || err), 'error');\n    }\n  })()\n}}",
+  "parentColumnSpace": 11.25,
+  "parentId": "f9gwe37gbw",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "hug",
+  "rightColumn": 58,
+  "selectedFiles": [],
+  "topRow": 1,
+  "type": "FILE_PICKER_WIDGET_V2",
+  "version": 1,
+  "widgetId": "7m4646ab3i",
+  "widgetName": "FilePicker_detail_machine"
+}

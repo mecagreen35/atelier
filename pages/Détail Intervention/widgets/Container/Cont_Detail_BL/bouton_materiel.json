@@ -1,7 +1,7 @@
 {
   "animateLoading": true,
   "borderRadius": "1.5rem",
-  "bottomRow": 22,
+  "bottomRow": 21,
   "boxShadow": "none",
   "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
   "buttonVariant": "SECONDARY",
@@ -57,7 +57,7 @@
   "rightColumn": 64,
   "text": "",
   "tooltip": "VOIR DÉTAIL MATÉRIEL",
-  "topRow": 17,
+  "topRow": 16,
   "type": "BUTTON_WIDGET",
   "version": 1,
   "widgetId": "pjybw8het0",
