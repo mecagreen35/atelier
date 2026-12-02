@@ -20,7 +20,24 @@ SELECT
         b2."ID_Facture" DESC NULLS LAST
       LIMIT 1
     )
-  ) AS "Est_Derniere_Facture"
+  ) AS "Est_Derniere_Facture",
+  (
+    SELECT COALESCE(
+      jsonb_agg(
+        jsonb_build_object(
+          'nom', fm."Nom_Fichier",
+          'drive_id', fm."Drive_File_ID",
+          'lien_apercu', fm."Lien_Apercu"
+        )
+        ORDER BY fm."Date_Ajout" ASC
+      ),
+      '[]'::jsonb
+    )
+    FROM public."Fichiers_Machines" fm
+    WHERE bl."ID_Intervention" IS NOT NULL
+      AND TRIM(fm."ID_Intervention"::text) = TRIM(bl."ID_Intervention"::text)
+      AND fm."Type_Document" = 'Rapport Diag'
+  ) AS "Rapports_Diag"
 FROM "BONS_DE_LIVRAISON" bl
 LEFT JOIN "Clients" c ON bl."Client" = c."ID_Client"
 WHERE bl."ID_BL" = {{ appsmith.URL.queryParams.id || appsmith.store.current_facture_id }}

@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "SELECT \n  bl.*,\n  c.\"Societe\",\n  c.\"Nom\",\n  c.\"Prénom\",\n  c.\"Telephone\",\n  c.\"Adresse\",\n  c.\"code_postal\",\n\tc.\"Statut_Avis_Google\",\n  c.\"Date_Dernier_SMS_Avis\",\n  c.\"ville\"\nFROM \"BONS_DE_LIVRAISON\" bl\nLEFT JOIN \"Clients\" c ON bl.\"Client\" = c.\"ID_Client\"\nWHERE bl.\"ID_BL\" = {{ appsmith.URL.queryParams.id }};",
+      "body": "SELECT \n  bl.*,\n  c.\"Societe\",\n  c.\"Nom\",\n  c.\"Prénom\",\n  c.\"Telephone\",\n  c.\"Adresse\",\n  c.\"code_postal\",\n  c.\"Statut_Avis_Google\",\n  c.\"Date_Dernier_SMS_Avis\",\n  c.\"ville\",\n  (\n    SELECT COALESCE(\n      jsonb_agg(\n        jsonb_build_object(\n          'nom', fm.\"Nom_Fichier\",\n          'drive_id', fm.\"Drive_File_ID\",\n          'lien_apercu', fm.\"Lien_Apercu\"\n        )\n        ORDER BY fm.\"Date_Ajout\" ASC\n      ),\n      '[]'::jsonb\n    )\n    FROM public.\"Fichiers_Machines\" fm\n    WHERE bl.\"ID_Intervention\" IS NOT NULL\n      AND TRIM(fm.\"ID_Intervention\"::text) = TRIM(bl.\"ID_Intervention\"::text)\n      AND fm.\"Type_Document\" = 'Rapport Diag'\n  ) AS \"Rapports_Diag\"\nFROM \"BONS_DE_LIVRAISON\" bl\nLEFT JOIN \"Clients\" c ON bl.\"Client\" = c.\"ID_Client\"\nWHERE bl.\"ID_BL\" = {{ appsmith.URL.queryParams.id }};",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [

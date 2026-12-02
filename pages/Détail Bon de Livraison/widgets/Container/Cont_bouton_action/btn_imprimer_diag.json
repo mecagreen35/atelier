@@ -1,0 +1,71 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 7,
+  "bottomRowBeforeCollapse": 7,
+  "boxShadow": "none",
+  "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+  "buttonVariant": "SECONDARY",
+  "disabledWhenInvalid": false,
+  "dynamicBindingPathList": [
+    {
+      "key": "buttonColor"
+    },
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "text"
+    },
+    {
+      "key": "isVisible"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "isVisible"
+    },
+    {
+      "key": "onClick"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "isDefaultClickDisabled": true,
+  "isDisabled": false,
+  "isLoading": false,
+  "isVisible": "{{ (Get_Detail_BL.data?.[0]?.Rapports_Diag || []).length > 0 }}",
+  "key": "9kfmhqhhu5",
+  "labelStyle": "",
+  "labelTextSize": "1.25rem",
+  "leftColumn": 8,
+  "minWidth": 120,
+  "mobileBottomRow": 6,
+  "mobileLeftColumn": 8,
+  "mobileRightColumn": 24,
+  "mobileTopRow": 2,
+  "needsErrorInfo": false,
+  "onClick": "{{\n  (() => {\n    const docs = Get_Detail_BL.data?.[0]?.Rapports_Diag || [];\n    if (docs.length === 0) {\n      showAlert(\"Aucun rapport de diagnostic lié à cette intervention.\", \"warning\");\n      return;\n    }\n    if (docs.length === 1) {\n      navigateTo(`https://drive.google.com/file/d/${docs[0].drive_id}/view`, {}, 'NEW_WINDOW');\n      return;\n    }\n    showModal('modal_rapports_diag');\n  })()\n}}",
+  "originalBottomRow": 7,
+  "originalTopRow": 1,
+  "parentColumnSpace": 11.75,
+  "parentId": "h8xa52lkes",
+  "parentRowSpace": 10,
+  "placement": "CENTER",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": false,
+  "responsiveBehavior": "hug",
+  "rightColumn": 17,
+  "text": "{{\n  (() => {\n    const n = (Get_Detail_BL.data?.[0]?.Rapports_Diag || []).length;\n    return n > 1 ? `🖨️ Diag (${n})` : '🖨️ Diag';\n  })()\n}}",
+  "tooltip": "Imprimer le rapport de diagnostic",
+  "topRow": 1,
+  "topRowBeforeCollapse": 1,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "nh6u2qjx0i",
+  "widgetName": "btn_imprimer_diag"
+}
