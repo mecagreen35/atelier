@@ -1,7 +1,7 @@
 {
   "animateLoading": false,
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-  "bottomRow": 20,
+  "bottomRow": 21,
   "dynamicBindingPathList": [
     {
       "key": "truncateButtonColor"
@@ -33,7 +33,7 @@
   "mobileRightColumn": 18,
   "mobileTopRow": 11,
   "needsErrorInfo": false,
-  "originalBottomRow": 18,
+  "originalBottomRow": 20,
   "originalTopRow": 14,
   "overflow": "NONE",
   "parentColumnSpace": 15.807226562499999,
@@ -46,7 +46,7 @@
   "text": "Stock Actuel : {{ Get_Detail_Article.data[0]?.Stock_Actuel }} {{ Get_Detail_Article.data[0]?.Suivi_en_stock ? '' : '(Non suivi)' }}",
   "textAlign": "LEFT",
   "textColor": "#231F20",
-  "topRow": 14,
+  "topRow": 15,
   "truncateButtonColor": "{{appsmith.theme.colors.primaryColor}}",
   "type": "TEXT_WIDGET",
   "version": 1,
