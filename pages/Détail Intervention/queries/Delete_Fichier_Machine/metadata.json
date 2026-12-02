@@ -21,7 +21,7 @@
       "httpMethod": "POST",
       "httpVersion": "HTTP11",
       "paginationType": "NONE",
-      "path": "/webhook/delete-fichier-machine-dev",
+      "path": "/webhook/delete-fichier-machine",
       "pluginSpecifiedTemplates": [
         {
           "value": true
