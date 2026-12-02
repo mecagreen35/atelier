@@ -37,7 +37,7 @@
   "parentId": "f9gwe37gbw",
   "renderMode": "CANVAS",
   "responsiveBehavior": "fill",
-  "rightColumn": 30,
+  "rightColumn": 22,
   "shouldTruncate": false,
   "text": "{{ '📎 Fichiers de la machine (' + (Get_Fichiers_Machine.data?.length || 0) + ')' }}",
   "textAlign": "LEFT",

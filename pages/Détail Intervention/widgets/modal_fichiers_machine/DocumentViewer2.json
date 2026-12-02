@@ -1,0 +1,43 @@
+{
+  "animateLoading": true,
+  "bottomRow": 126,
+  "docUrl": "{{ Table_fichiers_machine.selectedRow?.Lien_Apercu || '' }}",
+  "dynamicBindingPathList": [
+    {
+      "key": "docUrl"
+    },
+    {
+      "key": "isVisible"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "isVisible"
+    }
+  ],
+  "dynamicTriggerPathList": [],
+  "flexVerticalAlignment": "start",
+  "isCanvas": false,
+  "isLoading": false,
+  "isVisible": "{{ !!Table_fichiers_machine.selectedRow?.Lien_Apercu }}",
+  "key": "oogy41sdj6",
+  "leftColumn": 0,
+  "mobileBottomRow": 79,
+  "mobileLeftColumn": 5,
+  "mobileRightColumn": 29,
+  "mobileTopRow": 39,
+  "needsErrorInfo": false,
+  "originalBottomRow": 128,
+  "originalTopRow": 53,
+  "parentColumnSpace": 11.25,
+  "parentId": "f9gwe37gbw",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "fill",
+  "rightColumn": 64,
+  "topRow": 51,
+  "type": "DOCUMENT_VIEWER_WIDGET",
+  "version": 1,
+  "widgetId": "aiem3lbor0",
+  "widgetName": "DocumentViewer2"
+}

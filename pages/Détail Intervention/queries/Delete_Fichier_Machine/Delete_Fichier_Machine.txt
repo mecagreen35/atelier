@@ -1,0 +1,5 @@
+{
+  "id_fichier": {{ this.params.id_fichier }},
+  "id_machine": {{ this.params.id_machine }},
+  "drive_file_id": {{ this.params.drive_file_id }}
+}

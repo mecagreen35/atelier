@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "SELECT\n  \"ID_Fichier\",\n  \"Nom_Fichier\",\n  \"Type_Mime\",\n  \"Taille_Octets\",\n  \"Drive_File_ID\",\n  \"Lien_Apercu\",\n  \"Date_Ajout\"\nFROM public.\"Fichiers_Machines\"\nWHERE \"ID_Machine\" = {{ Get_Detail_Intervention.data[0]?.ID_Machine || '' }}\nORDER BY \"Date_Ajout\" DESC;",
+      "body": "SELECT\n  fm.\"ID_Fichier\",\n  fm.\"Type_Document\",\n  fm.\"Nom_Fichier\",\n  COALESCE(i.\"N° OR\", '-') AS \"N° OR\",\n  fm.\"Date_Ajout\",\n  fm.\"Type_Mime\",\n  fm.\"Taille_Octets\",\n  fm.\"Drive_File_ID\",\n  fm.\"Lien_Apercu\"\nFROM public.\"Fichiers_Machines\" fm\nLEFT JOIN public.\"Interventions\" i\n  ON i.\"ID_Intervention\" = fm.\"ID_Intervention\"\nWHERE fm.\"ID_Machine\" = {{ Get_Detail_Intervention.data[0]?.ID_Machine || '' }}\nORDER BY fm.\"Date_Ajout\" DESC;",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [

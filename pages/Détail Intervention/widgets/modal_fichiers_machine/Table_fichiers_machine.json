@@ -5,7 +5,7 @@
   "borderColor": "#E0DEDE",
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
   "borderWidth": "1",
-  "bottomRow": 38,
+  "bottomRow": 51,
   "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
   "cachedTableData": {},
   "canFreezeColumn": true,
@@ -40,9 +40,12 @@
     "Drive_File_ID",
     "Lien_Apercu",
     "Date_Ajout",
-    "customColumn1"
+    "customColumn1",
+    "Type_Document",
+    "xn__N_OR_5ga",
+    "customColumn2"
   ],
-  "columnUpdatedAt": 1796164407183,
+  "columnUpdatedAt": 1796231942602,
   "columnWidthMap": {},
   "customIsLoading": false,
   "customIsLoadingValue": "",
@@ -94,6 +97,18 @@
     },
     {
       "key": "primaryColumns.customColumn1.boxShadow"
+    },
+    {
+      "key": "primaryColumns.Type_Document.computedValue"
+    },
+    {
+      "key": "primaryColumns.xn__N_OR_5ga.computedValue"
+    },
+    {
+      "key": "primaryColumns.customColumn2.borderRadius"
+    },
+    {
+      "key": "primaryColumns.customColumn2.boxShadow"
     }
   ],
   "dynamicHeight": "FIXED",
@@ -103,11 +118,17 @@
     },
     {
       "key": "primaryColumns.customColumn1.onClick"
+    },
+    {
+      "key": "primaryColumns.customColumn2.onClick"
     }
   ],
   "dynamicTriggerPathList": [
     {
       "key": "primaryColumns.customColumn1.onClick"
+    },
+    {
+      "key": "primaryColumns.customColumn2.onClick"
     }
   ],
   "enableClientSideSearch": true,
@@ -133,6 +154,8 @@
   "mobileRightColumn": 25,
   "mobileTopRow": 5,
   "needsErrorInfo": false,
+  "originalBottomRow": 53,
+  "originalTopRow": 14,
   "parentColumnSpace": 11.25,
   "parentId": "f9gwe37gbw",
   "parentRowSpace": 10,
@@ -331,6 +354,41 @@
       "verticalAlignment": "CENTER",
       "width": 150
     },
+    "Type_Document": {
+      "alias": "Type_Document",
+      "allowCellWrapping": false,
+      "allowHeaderWrapping": false,
+      "allowSameOptionsInNewRow": true,
+      "cellBackground": "",
+      "columnType": "text",
+      "computedValue": "{{(() => { const tableData = Table_fichiers_machine.processedTableData || []; return tableData.length > 0 ? tableData.map((currentRow, currentIndex) => (\n  (() => {\n    const t = currentRow.Type_Document || '';\n    if (t === 'Photo Plaque') return '🏷️ Photo Plaque';\n    if (t === 'Rapport Diag') return '📄 Rapport Diag';\n    if (t === 'Doc Technique') return '📘 Doc Technique';\n    return '📎 ' + (t || 'Autre');\n  })()\n)) : \n  (() => {\n    const t = currentRow.Type_Document || '';\n    if (t === 'Photo Plaque') return '🏷️ Photo Plaque';\n    if (t === 'Rapport Diag') return '📄 Rapport Diag';\n    if (t === 'Doc Technique') return '📘 Doc Technique';\n    return '📎 ' + (t || 'Autre');\n  })()\n })()}}",
+      "currencyCode": "USD",
+      "decimals": 0,
+      "enableFilter": true,
+      "enableSort": true,
+      "fontStyle": "",
+      "horizontalAlignment": "LEFT",
+      "id": "Type_Document",
+      "index": 1,
+      "isCellEditable": false,
+      "isCellVisible": true,
+      "isDerived": false,
+      "isDisabled": false,
+      "isDiscardVisible": true,
+      "isEditable": false,
+      "isSaveVisible": true,
+      "isVisible": true,
+      "label": "Type_Document",
+      "notation": "standard",
+      "originalId": "Type_Document",
+      "sticky": "",
+      "textColor": "",
+      "textSize": "0.875rem",
+      "thousandSeparator": true,
+      "validation": {},
+      "verticalAlignment": "CENTER",
+      "width": 150
+    },
     "Type_Mime": {
       "alias": "Type_Mime",
       "allowCellWrapping": false,
@@ -402,6 +460,82 @@
       "validation": {},
       "verticalAlignment": "CENTER",
       "width": 150
+    },
+    "customColumn2": {
+      "alias": "Supprimer",
+      "allowCellWrapping": false,
+      "allowHeaderWrapping": false,
+      "allowSameOptionsInNewRow": true,
+      "borderRadius": "{{Table_fichiers_machine.processedTableData.map((currentRow, currentIndex) => ( (appsmith.theme.borderRadius.appBorderRadius)))}}",
+      "boxShadow": "{{Table_fichiers_machine.processedTableData.map((currentRow, currentIndex) => ( \"none\"))}}",
+      "buttonColor": "#b91c1c",
+      "buttonStyle": "rgb(3, 179, 101)",
+      "buttonVariant": "TERTIARY",
+      "columnType": "iconButton",
+      "computedValue": "",
+      "currencyCode": "USD",
+      "customAlias": "",
+      "decimals": 0,
+      "enableFilter": true,
+      "enableSort": true,
+      "horizontalAlignment": "LEFT",
+      "iconName": "trash",
+      "id": "customColumn2",
+      "index": 8,
+      "isCellEditable": false,
+      "isCellVisible": true,
+      "isDerived": true,
+      "isDisabled": false,
+      "isDiscardVisible": true,
+      "isEditable": false,
+      "isSaveVisible": true,
+      "isVisible": true,
+      "label": "Supprimer",
+      "labelColor": "#FFFFFF",
+      "notation": "standard",
+      "onClick": "{{\n  (async () => {\n    try {\n      await Delete_Fichier_Machine.run({\n        id_fichier: currentRow.ID_Fichier,\n        id_machine: Get_Detail_Intervention.data[0]?.ID_Machine,\n        drive_file_id: currentRow.Drive_File_ID\n      });\n      await Get_Fichiers_Machine.run();\n      await Get_Detail_Intervention.run();\n      showAlert('Fichier supprimé avec succès.', 'success');\n    } catch (err) {\n      if (err) {\n        showAlert('Erreur lors de la suppression : ' + (err.message || err), 'error');\n      }\n    }\n  })()\n}}",
+      "originalId": "customColumn2",
+      "sticky": "",
+      "textSize": "0.875rem",
+      "thousandSeparator": true,
+      "validation": {},
+      "verticalAlignment": "CENTER",
+      "width": 150
+    },
+    "xn__N_OR_5ga": {
+      "alias": "N° OR",
+      "allowCellWrapping": false,
+      "allowHeaderWrapping": false,
+      "allowSameOptionsInNewRow": true,
+      "cellBackground": "",
+      "columnType": "text",
+      "computedValue": "{{(() => { const tableData = Table_fichiers_machine.processedTableData || []; return tableData.length > 0 ? tableData.map((currentRow, currentIndex) => (currentRow[\"N° OR\"])) : N° OR })()}}",
+      "currencyCode": "USD",
+      "decimals": 0,
+      "enableFilter": true,
+      "enableSort": true,
+      "fontStyle": "",
+      "horizontalAlignment": "LEFT",
+      "id": "xn__N_OR_5ga",
+      "index": 3,
+      "isCellEditable": false,
+      "isCellVisible": true,
+      "isDerived": false,
+      "isDisabled": false,
+      "isDiscardVisible": true,
+      "isEditable": false,
+      "isSaveVisible": true,
+      "isVisible": true,
+      "label": "N° OR",
+      "notation": "standard",
+      "originalId": "N° OR",
+      "sticky": "",
+      "textColor": "",
+      "textSize": "0.875rem",
+      "thousandSeparator": true,
+      "validation": {},
+      "verticalAlignment": "CENTER",
+      "width": 150
     }
   },
   "renderMode": "CANVAS",
@@ -410,7 +544,7 @@
   "searchKey": "",
   "tableData": "{{ Get_Fichiers_Machine.data }}",
   "textSize": "0.875rem",
-  "topRow": 7,
+  "topRow": 12,
   "totalRecordsCount": 0,
   "type": "TABLE_WIDGET_V2",
   "version": 2,

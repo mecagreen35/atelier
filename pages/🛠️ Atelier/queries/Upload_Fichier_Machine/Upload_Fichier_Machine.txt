@@ -1,5 +1,6 @@
 {
   "id_machine": {{ this.params.id_machine }},
+  "type_document": "Photo Plaque",
   "nom_fichier": {{ this.params.nom_fichier }},
   "type_mime": {{ this.params.type_mime }},
   "taille_octets": {{ this.params.taille_octets }},

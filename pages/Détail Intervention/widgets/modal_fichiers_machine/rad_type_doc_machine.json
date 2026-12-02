@@ -1,0 +1,53 @@
+{
+  "accentColor": "{{appsmith.theme.colors.primaryColor}}",
+  "alignment": "left",
+  "animateLoading": true,
+  "bottomRow": 6,
+  "boxShadow": "none",
+  "defaultOptionValue": "",
+  "dynamicBindingPathList": [
+    {
+      "key": "accentColor"
+    }
+  ],
+  "dynamicHeight": "AUTO_HEIGHT",
+  "dynamicPropertyPathList": [
+    {
+      "key": "options"
+    }
+  ],
+  "dynamicTriggerPathList": [],
+  "flexVerticalAlignment": "start",
+  "isDisabled": false,
+  "isInline": true,
+  "isLoading": false,
+  "isRequired": false,
+  "isVisible": true,
+  "key": "l5jvdaaec0",
+  "label": "Type de document",
+  "labelAlignment": "left",
+  "labelPosition": "Top",
+  "labelTextSize": "0.875rem",
+  "labelWidth": 5,
+  "leftColumn": 23,
+  "maxDynamicHeight": 9000,
+  "minDynamicHeight": 4,
+  "mobileBottomRow": 12,
+  "mobileLeftColumn": 21,
+  "mobileRightColumn": 41,
+  "mobileTopRow": 6,
+  "needsErrorInfo": false,
+  "options": "[\n  { \"label\": \"🏷️ Photo Plaque\", \"value\": \"Photo Plaque\" },\n  { \"label\": \"📄 Rapport Diag\", \"value\": \"Rapport Diag\" },\n  { \"label\": \"📘 Doc Technique\", \"value\": \"Doc Technique\" },\n  { \"label\": \"📎 Autre\", \"value\": \"Autre\" }\n]",
+  "originalBottomRow": 8,
+  "originalTopRow": 0,
+  "parentColumnSpace": 18.78125,
+  "parentId": "f9gwe37gbw",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "rightColumn": 61,
+  "topRow": 0,
+  "type": "RADIO_GROUP_WIDGET",
+  "version": 1,
+  "widgetId": "17iezld3rt",
+  "widgetName": "rad_type_doc_machine"
+}

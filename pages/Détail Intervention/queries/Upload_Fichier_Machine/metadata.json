@@ -11,7 +11,7 @@
           "value": "application/json"
         }
       ],
-      "body": "{\n  \"id_machine\": {{ this.params.id_machine }},\n  \"nom_fichier\": {{ this.params.nom_fichier }},\n  \"type_mime\": {{ this.params.type_mime }},\n  \"taille_octets\": {{ this.params.taille_octets }},\n  \"fichier_base64\": {{ this.params.fichier_base64 }}\n}",
+      "body": "{\n  \"id_machine\": {{ this.params.id_machine }},\n  \"id_intervention\": {{ this.params.id_intervention || \"\" }},\n  \"type_document\": {{ this.params.type_document || \"Photo / Fichier\" }},\n  \"nom_fichier\": {{ this.params.nom_fichier }},\n  \"type_mime\": {{ this.params.type_mime }},\n  \"taille_octets\": {{ this.params.taille_octets }},\n  \"fichier_base64\": {{ this.params.fichier_base64 }}\n}",
       "bodyFormData": [],
       "encodeParamsToggle": true,
       "formData": {

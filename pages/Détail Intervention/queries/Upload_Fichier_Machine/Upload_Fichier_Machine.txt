@@ -1,5 +1,7 @@
 {
   "id_machine": {{ this.params.id_machine }},
+  "id_intervention": {{ this.params.id_intervention || "" }},
+  "type_document": {{ this.params.type_document || "Photo / Fichier" }},
   "nom_fichier": {{ this.params.nom_fichier }},
   "type_mime": {{ this.params.type_mime }},
   "taille_octets": {{ this.params.taille_octets }},
