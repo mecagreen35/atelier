@@ -10,20 +10,50 @@ SELECT
   a."Reappro_Auto",
   a."Qte_Reappro",
   CASE
-      WHEN a."Statut_Fiche"::text IN ('true', 't', '1', 'Finalisé') THEN '✅ Finalisé'
-      ELSE '⚡ Rapide'
+    WHEN a."Statut_Fiche"::text IN ('true', 't', '1', 'Finalisé') THEN '✅ Finalisé'
+    ELSE '⚡ Rapide'
   END AS "Statut_Fiche",
   a."Stock_Alerte",
   a."Stock_Actuel",
   COALESCE(s."Stock_Physique_Dispo", a."Stock_Actuel") AS "Stock_Disponible",
   COALESCE(s."Stock_Virtuel_Dispo", 0) AS "Stock_Virtuel",
   COALESCE(s."Capacite_Totale_Dispo", a."Stock_Actuel") AS "Capacite_Totale",
-  a."Prix_Achat",
+  CASE
+    WHEN UPPER(TRIM(COALESCE(a."Famille", ''))) IN ('SERVICE', 'FORFAIT', 'FORFAITS', 'MAIN D''OEUVRE') THEN NULL::double precision
+    ELSE a."Prix_Achat"
+  END AS "Prix_Achat",
   a."Prix_Vente_HT",
   a."Prix_Vente_TTC",
-  a."Nom_Fournisseur",
-  a."Statut_Stock_Visuel"
-FROM "v_articles_socle" a
-LEFT JOIN "VUE_STOCK_SYNTHESE" s ON a."ID_Article" = s."ID_Article"
-WHERE ({{ !Select_Filtre_Famille.selectedOptionValue }} OR a."Famille" = {{ Select_Filtre_Famille.selectedOptionValue }})
+  f."Nom_Fournisseur",
+  CASE
+    WHEN a."Suivi_en_stock" = false THEN '🛠 Service / Prestation'
+    WHEN COALESCE(a."Stock_Actuel", 0) <= COALESCE(NULLIF(TRIM(a."Stock_Alerte"), '')::numeric, 0) THEN '⚠️ Stock Alerte'
+    ELSE '✅ En Stock'
+  END AS "Statut_Stock_Visuel"
+FROM public."ARTICLES" a
+LEFT JOIN public."FOURNISSEURS" f ON f."ID_Fournisseur" = a."Fournisseur_Par_Defaut"
+LEFT JOIN public."VUE_STOCK_SYNTHESE" s ON a."ID_Article" = s."ID_Article"
+WHERE
+  (
+    (
+      {{ ['__ARCHIVES__', 'ARCHIVE', 'ARCHIVÉ'].includes((Select_Filtre_Famille.selectedOptionValue || '').toUpperCase().trim()) }}
+      AND a."Statut_Ligne" = 'Archivé'
+    )
+    OR
+    (
+      NOT {{ ['__ARCHIVES__', 'ARCHIVE', 'ARCHIVÉ'].includes((Select_Filtre_Famille.selectedOptionValue || '').toUpperCase().trim()) }}
+      AND COALESCE(a."Statut_Ligne", 'Actif') = 'Actif'
+      AND (
+        {{ !Select_Filtre_Famille.selectedOptionValue }}
+        OR a."Famille" = {{ Select_Filtre_Famille.selectedOptionValue }}
+      )
+    )
+  )
+  AND (
+    {{ !(inp_search.text || '').trim() }}
+    OR a."Designation" ILIKE {{ '%' + (inp_search.text || '').trim() + '%' }}
+    OR a."Ref_Fournisseur" ILIKE {{ '%' + (inp_search.text || '').trim() + '%' }}
+    OR a."Code_Barre" ILIKE {{ '%' + (inp_search.text || '').trim() + '%' }}
+    OR COALESCE(a."Anciennes_References", '') ILIKE {{ '%' + (inp_search.text || '').trim() + '%' }}
+  )
 ORDER BY a."Designation" ASC;

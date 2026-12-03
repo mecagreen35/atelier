@@ -1,6 +1,18 @@
-SELECT DISTINCT 
-  "Famille" AS label, 
-  "Famille" AS value 
-FROM public."ARTICLES" 
-WHERE NULLIF(TRIM("Famille"), '') IS NOT NULL 
-ORDER BY "Famille" ASC;
+SELECT label, value FROM (
+  SELECT DISTINCT
+    TRIM("Famille") AS label,
+    TRIM("Famille") AS value,
+    1 AS ordre
+  FROM public."ARTICLES"
+  WHERE NULLIF(TRIM("Famille"), '') IS NOT NULL
+    AND UPPER(TRIM("Famille")) NOT IN ('ARCHIVE', 'ARCHIVÉ')
+    AND COALESCE("Statut_Ligne", 'Actif') = 'Actif'
+
+  UNION ALL
+
+  SELECT
+    '🗄️ Articles archivés' AS label,
+    '__ARCHIVES__' AS value,
+    2 AS ordre
+) f
+ORDER BY f.ordre ASC, f.label ASC;

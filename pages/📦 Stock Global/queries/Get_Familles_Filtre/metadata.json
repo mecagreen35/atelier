@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "SELECT DISTINCT \n  \"Famille\" AS label, \n  \"Famille\" AS value \nFROM public.\"ARTICLES\" \nWHERE NULLIF(TRIM(\"Famille\"), '') IS NOT NULL \nORDER BY \"Famille\" ASC;",
+      "body": "SELECT label, value FROM (\n  SELECT DISTINCT\n    TRIM(\"Famille\") AS label,\n    TRIM(\"Famille\") AS value,\n    1 AS ordre\n  FROM public.\"ARTICLES\"\n  WHERE NULLIF(TRIM(\"Famille\"), '') IS NOT NULL\n    AND UPPER(TRIM(\"Famille\")) NOT IN ('ARCHIVE', 'ARCHIVÉ')\n    AND COALESCE(\"Statut_Ligne\", 'Actif') = 'Actif'\n\n  UNION ALL\n\n  SELECT\n    '🗄️ Articles archivés' AS label,\n    '__ARCHIVES__' AS value,\n    2 AS ordre\n) f\nORDER BY f.ordre ASC, f.label ASC;",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [
