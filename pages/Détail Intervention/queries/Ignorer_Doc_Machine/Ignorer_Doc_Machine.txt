@@ -1,0 +1,24 @@
+WITH rej_doc AS (
+  INSERT INTO public."Machines_Documents" (
+    "ID_Machine", "ID_Document", "Statut", "Origine", "Type_Document"
+  )
+  SELECT
+    {{ Get_Detail_Intervention.data[0]?.ID_Machine }},
+    da."ID_Document",
+    'REJETE',
+    'MANUEL',
+    da."Type_Document"
+  FROM public."Documents_Articles" da
+  WHERE NULLIF(TRIM({{ this.params.id_document || '' }}), '') IS NOT NULL
+    AND da."ID_Document"::text = TRIM({{ this.params.id_document || '' }})
+  ON CONFLICT ("ID_Machine", "ID_Document") WHERE "ID_Document" IS NOT NULL
+  DO UPDATE SET
+    "Statut" = 'REJETE',
+    "Date_Modification" = NOW()
+  RETURNING "ID_Lien"
+)
+UPDATE public."Machines_Documents"
+SET "Statut" = 'REJETE', "Date_Modification" = NOW()
+WHERE NULLIF(TRIM({{ this.params.id_document || '' }}), '') IS NULL
+  AND "ID_Lien" = {{ this.params.id_lien || '' }}
+  AND "ID_Machine" = {{ Get_Detail_Intervention.data[0]?.ID_Machine }};

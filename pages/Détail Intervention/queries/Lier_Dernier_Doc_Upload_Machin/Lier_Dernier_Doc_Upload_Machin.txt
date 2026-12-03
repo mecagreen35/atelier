@@ -1,0 +1,26 @@
+INSERT INTO public."Machines_Documents" (
+  "ID_Machine", "ID_Document", "Statut", "Origine", "Type_Document"
+)
+SELECT
+  {{ Get_Detail_Intervention.data[0]?.ID_Machine }},
+  da."ID_Document",
+  'VALIDE',
+  'UPLOAD_OR',
+  da."Type_Document"
+FROM public."Documents_Articles" da
+WHERE da."Date_Ajout" >= NOW() - INTERVAL '3 minutes'
+  AND (
+    (NULLIF(TRIM({{ Get_Detail_Intervention.data[0]?.ID_Article || '' }}), '') IS NOT NULL
+      AND da."ID_Article" = TRIM({{ Get_Detail_Intervention.data[0]?.ID_Article || '' }}))
+    OR (
+      NULLIF(TRIM({{ Get_Detail_Intervention.data[0]?.Modele || '' }}), '') IS NOT NULL
+      AND UPPER(TRIM(COALESCE(da."Modele", ''))) = UPPER(TRIM({{ Get_Detail_Intervention.data[0]?.Modele || '' }}))
+    )
+  )
+ORDER BY da."Date_Ajout" DESC
+LIMIT 1
+ON CONFLICT ("ID_Machine", "ID_Document") WHERE "ID_Document" IS NOT NULL
+DO UPDATE SET
+  "Statut" = 'VALIDE',
+  "Origine" = 'UPLOAD_OR',
+  "Date_Modification" = NOW();

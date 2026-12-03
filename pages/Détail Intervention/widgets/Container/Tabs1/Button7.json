@@ -1,7 +1,7 @@
 {
   "animateLoading": true,
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-  "bottomRow": 25,
+  "bottomRow": 24,
   "boxShadow": "none",
   "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
   "buttonVariant": "SECONDARY",
@@ -15,11 +15,17 @@
     },
     {
       "key": "text"
+    },
+    {
+      "key": "isVisible"
     }
   ],
   "dynamicPropertyPathList": [
     {
       "key": "onClick"
+    },
+    {
+      "key": "isVisible"
     }
   ],
   "dynamicTriggerPathList": [
@@ -30,7 +36,7 @@
   "isDefaultClickDisabled": true,
   "isDisabled": false,
   "isLoading": false,
-  "isVisible": true,
+  "isVisible": "{{\n  Boolean(\n    Get_Docs_Eclates_Intervention.data?.find(\n      d => d.ID_Selection === sel_doc_eclate.selectedOptionValue\n    )?.Url_Ouverture\n  )\n}}",
   "key": "twm9r19m49",
   "leftColumn": 45,
   "minWidth": 120,
@@ -39,9 +45,9 @@
   "mobileRightColumn": 22,
   "mobileTopRow": 0,
   "needsErrorInfo": false,
-  "onClick": "{{\n  (() => {\n    const doc = (Get_Docs_Eclates_Intervention.data || []).find(d => d.ID_Document === sel_doc_eclate.selectedOptionValue);\n    if (!doc) return;\n    const url = doc.Drive_File_ID\n      ? `https://drive.google.com/file/d/${doc.Drive_File_ID}/view`\n      : doc.Lien_Document;\n    navigateTo(url, {}, 'NEW_WINDOW');\n  })()\n}}",
-  "originalBottomRow": 23,
-  "originalTopRow": 19,
+  "onClick": "{{\n  (() => {\n    const url = Get_Docs_Eclates_Intervention.data?.find(d => d.ID_Selection === sel_doc_eclate.selectedOptionValue)?.Url_Ouverture;\n    if (url) navigateTo(url, {}, 'NEW_WINDOW');\n  })()\n}}",
+  "originalBottomRow": 24,
+  "originalTopRow": 20,
   "parentColumnSpace": 11.75,
   "parentId": "lmkgatawua",
   "parentRowSpace": 10,
@@ -51,8 +57,8 @@
   "resetFormOnClick": false,
   "responsiveBehavior": "hug",
   "rightColumn": 60,
-  "text": "{{\n  ((Get_Docs_Eclates_Intervention.data || []).find(d => d.ID_Document === sel_doc_eclate.selectedOptionValue)?.Type_Source) === 'PDF_DRIVE'\n    ? '🔍 Ouvrir PDF plein écran'\n    : '🌐 Ouvrir la vue éclatée (Web)'\n}}",
-  "topRow": 21,
+  "text": "{{\n  ((Get_Docs_Eclates_Intervention.data || []).find(\n    d => d.ID_Selection === sel_doc_eclate.selectedOptionValue\n  )?.Type_Source) === 'PDF_DRIVE'\n    ? '🔍 Ouvrir PDF plein écran'\n    : '🌐 Ouvrir la vue éclatée (Web)'\n}}",
+  "topRow": 20,
   "type": "BUTTON_WIDGET",
   "version": 1,
   "widgetId": "mtjeftowgu",

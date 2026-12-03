@@ -1,0 +1,62 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 29,
+  "boxShadow": "none",
+  "buttonColor": "#b91c1c",
+  "buttonVariant": "SECONDARY",
+  "disabledWhenInvalid": false,
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "isVisible"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "isVisible"
+    },
+    {
+      "key": "onClick"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "isDefaultClickDisabled": true,
+  "isDisabled": false,
+  "isLoading": false,
+  "isVisible": "{{ ['SUGGESTION_IA', 'SUPPOSITION'].includes(Get_Docs_Eclates_Intervention.data?.find(d => d.ID_Selection === sel_doc_eclate.selectedOptionValue)?.Categorie_Affichage) }}",
+  "key": "tks09pax4r",
+  "labelStyle": "BOLD",
+  "labelTextColor": "#b91c1c",
+  "leftColumn": 55,
+  "minWidth": 120,
+  "mobileBottomRow": 40,
+  "mobileLeftColumn": 31,
+  "mobileRightColumn": 47,
+  "mobileTopRow": 36,
+  "needsErrorInfo": false,
+  "onClick": "{{\n  (async () => {\n    const doc = Get_Docs_Eclates_Intervention.data?.find(d => d.ID_Selection === sel_doc_eclate.selectedOptionValue);\n    if (!doc) return;\n    await Ignorer_Doc_Machine.run({\n      id_document: doc.ID_Document || '',\n      id_lien: doc.ID_Lien || ''\n    });\n    await Get_Docs_Eclates_Intervention.run();\n    await Get_Detail_Intervention.run();\n    showAlert('Piste masquée pour cette machine.', 'info');\n  })()\n}}",
+  "originalBottomRow": 29,
+  "originalTopRow": 25,
+  "parentColumnSpace": 11.75,
+  "parentId": "lmkgatawua",
+  "parentRowSpace": 10,
+  "placement": "CENTER",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": false,
+  "responsiveBehavior": "hug",
+  "rightColumn": 64,
+  "text": "❌ Ignorer",
+  "topRow": 25,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "lonv0e75ui",
+  "widgetName": "btn_ignorer_eclate"
+}

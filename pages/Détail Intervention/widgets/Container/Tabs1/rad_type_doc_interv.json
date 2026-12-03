@@ -38,7 +38,7 @@
   "mobileTopRow": 0,
   "needsErrorInfo": false,
   "options": "[\n  { \"label\": \"📄 Vue Éclatée\", \"value\": \"Vue Éclatée\" },\n  { \"label\": \"📘 Doc Technique\", \"value\": \"Doc Technique\" },\n  { \"label\": \"🔧 Manuel Atelier\", \"value\": \"Manuel Atelier\" },\n  { \"label\": \"🌐 Lien Web\", \"value\": \"Lien Web\" }\n]",
-  "originalBottomRow": 6,
+  "originalBottomRow": 8,
   "originalTopRow": 0,
   "parentColumnSpace": 11.75,
   "parentId": "lmkgatawua",

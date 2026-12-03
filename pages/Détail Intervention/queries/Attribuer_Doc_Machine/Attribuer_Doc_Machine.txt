@@ -1,0 +1,48 @@
+WITH doc_interne AS (
+  INSERT INTO public."Machines_Documents" (
+    "ID_Machine", "ID_Document", "Statut", "Origine", "Type_Document"
+  )
+  SELECT
+    {{ Get_Detail_Intervention.data[0]?.ID_Machine }},
+    da."ID_Document",
+    'VALIDE',
+    CASE WHEN {{ this.params.origine || '' }} = 'IA_BASE' THEN 'IA_BASE' ELSE 'MANUEL' END,
+    da."Type_Document"
+  FROM public."Documents_Articles" da
+  WHERE NULLIF(TRIM({{ this.params.id_document || '' }}), '') IS NOT NULL
+    AND da."ID_Document"::text = TRIM({{ this.params.id_document || '' }})
+  ON CONFLICT ("ID_Machine", "ID_Document") WHERE "ID_Document" IS NOT NULL
+  DO UPDATE SET
+    "Statut" = 'VALIDE',
+    "Date_Modification" = NOW()
+  RETURNING "ID_Lien"
+),
+nouveau_doc_web AS (
+  INSERT INTO public."Documents_Articles" (
+    "ID_Article", "Marque", "Modele", "Type_Document", "Nom_Document",
+    "Type_Source", "Drive_File_ID", "Lien_Document"
+  )
+  SELECT
+    pm."ID_Article",
+    NULLIF(TRIM(COALESCE(pm."Infos_Plaque_IA"->>'marque', pm."Marque", '')), ''),
+    NULLIF(TRIM(COALESCE(pm."Infos_Plaque_IA"->>'modele_exact', pm."Modele", '')), ''),
+    COALESCE(NULLIF(TRIM(md."Type_Document"), ''), 'Vue Éclatée'),
+    COALESCE(NULLIF(TRIM(md."Nom_Propose"), ''), 'Vue éclatée (IA Web)'),
+    CASE WHEN md."Lien_Web_Propose" ILIKE '%drive.google.com%' THEN 'PDF_DRIVE' ELSE 'LIEN_WEB' END,
+    (regexp_match(md."Lien_Web_Propose", '/d/([a-zA-Z0-9_-]+)'))[1],
+    TRIM(md."Lien_Web_Propose")
+  FROM public."Machines_Documents" md
+  JOIN public."Parc_Materiel" pm ON pm."ID_Machine" = md."ID_Machine"
+  WHERE NULLIF(TRIM({{ this.params.id_document || '' }}), '') IS NULL
+    AND md."ID_Lien" = {{ this.params.id_lien || '' }}
+    AND md."ID_Machine" = {{ Get_Detail_Intervention.data[0]?.ID_Machine }}
+  RETURNING "ID_Document"
+)
+UPDATE public."Machines_Documents" md
+SET
+  "ID_Document" = (SELECT "ID_Document" FROM nouveau_doc_web LIMIT 1),
+  "Statut" = 'VALIDE',
+  "Date_Modification" = NOW()
+WHERE md."ID_Lien" = {{ this.params.id_lien || '' }}
+  AND md."ID_Machine" = {{ Get_Detail_Intervention.data[0]?.ID_Machine }}
+  AND EXISTS (SELECT 1 FROM nouveau_doc_web);

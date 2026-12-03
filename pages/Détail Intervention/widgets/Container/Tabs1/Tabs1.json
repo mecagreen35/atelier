@@ -5,12 +5,12 @@
   "borderColor": "#E0DEDE",
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
   "borderWidth": 1,
-  "bottomRow": 275,
+  "bottomRow": 284,
   "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
   "children": [
     {
       "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-      "bottomRow": 1950,
+      "bottomRow": 2040,
       "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
       "canExtend": true,
       "detachFromLayout": true,
@@ -56,7 +56,7 @@
     },
     {
       "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-      "bottomRow": 1950,
+      "bottomRow": 2040,
       "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
       "canExtend": true,
       "detachFromLayout": true,
@@ -66,6 +66,9 @@
         },
         {
           "key": "boxShadow"
+        },
+        {
+          "key": "tabName"
         }
       ],
       "dynamicHeight": "AUTO_HEIGHT",
@@ -93,7 +96,7 @@
       "rightColumn": 420,
       "shouldScrollContents": false,
       "tabId": "tab2",
-      "tabName": "📄 Vue éclatée",
+      "tabName": "{{ (() => { const d = Get_Detail_Intervention.data?.[0]; const val = Number(d?.Nb_Docs_Valides || 0); const ia = Number(d?.Nb_Suggestions_IA || 0); const sup = Number(d?.Nb_Suppositions || 0); if (val > 0) return `✅ Vue éclatée (${val})`; if (ia > 0) return `🤖 Vue éclatée (${ia + sup})`; if (sup > 0) return `💡 Vue éclatée (${sup})`; return '📄 Vue éclatée'; })() }}",
       "topRow": 0,
       "type": "CANVAS_WIDGET",
       "version": 1,
@@ -111,6 +114,9 @@
     },
     {
       "key": "boxShadow"
+    },
+    {
+      "key": "tabsObj.tab2.label"
     }
   ],
   "dynamicHeight": "AUTO_HEIGHT",
@@ -139,7 +145,7 @@
   "mobileTopRow": 76,
   "needsErrorInfo": false,
   "onTabSelected": "{{\n  (Tabs1.selectedTab || '').includes('Vue éclatée')\n    ? Get_Docs_Eclates_Intervention.run()\n    : null\n}}",
-  "originalBottomRow": 275,
+  "originalBottomRow": 284,
   "originalTopRow": 76,
   "parentColumnSpace": 17.5,
   "parentId": "qtfkaputsl",
@@ -162,7 +168,7 @@
       "id": "tab2",
       "index": 1,
       "isVisible": true,
-      "label": "📄 Vue éclatée",
+      "label": "{{ (() => { const d = Get_Detail_Intervention.data?.[0]; const val = Number(d?.Nb_Docs_Valides || 0); const ia = Number(d?.Nb_Suggestions_IA || 0); const sup = Number(d?.Nb_Suppositions || 0); if (val > 0) return `✅ Vue éclatée (${val})`; if (ia > 0) return `🤖 Vue éclatée (${ia + sup})`; if (sup > 0) return `💡 Vue éclatée (${sup})`; return '📄 Vue éclatée'; })() }}",
       "positioning": "vertical",
       "widgetId": "lmkgatawua"
     }
