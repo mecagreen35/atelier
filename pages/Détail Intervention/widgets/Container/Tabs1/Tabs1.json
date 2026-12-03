@@ -5,12 +5,12 @@
   "borderColor": "#E0DEDE",
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
   "borderWidth": 1,
-  "bottomRow": 268,
+  "bottomRow": 275,
   "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
   "children": [
     {
       "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-      "bottomRow": 1900,
+      "bottomRow": 1950,
       "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
       "canExtend": true,
       "detachFromLayout": true,
@@ -56,7 +56,7 @@
     },
     {
       "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-      "bottomRow": 1900,
+      "bottomRow": 1950,
       "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
       "canExtend": true,
       "detachFromLayout": true,
@@ -139,8 +139,8 @@
   "mobileTopRow": 76,
   "needsErrorInfo": false,
   "onTabSelected": "{{\n  (Tabs1.selectedTab || '').includes('Vue éclatée')\n    ? Get_Docs_Eclates_Intervention.run()\n    : null\n}}",
-  "originalBottomRow": 268,
-  "originalTopRow": 74,
+  "originalBottomRow": 275,
+  "originalTopRow": 76,
   "parentColumnSpace": 17.5,
   "parentId": "qtfkaputsl",
   "parentRowSpace": 10,
@@ -167,7 +167,7 @@
       "widgetId": "lmkgatawua"
     }
   },
-  "topRow": 74,
+  "topRow": 76,
   "type": "TABS_WIDGET",
   "version": 3,
   "widgetId": "rjj9ebn658",

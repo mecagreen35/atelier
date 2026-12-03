@@ -22,7 +22,7 @@ VALUES (
   ),
   NULLIF(TRIM({{ Get_Detail_Intervention.data[0]?.Marque || '' }}), ''),
   NULLIF(TRIM({{ Get_Detail_Intervention.data[0]?.Modele || '' }}), ''),
-  'Vue Éclatée',
+  {{ rad_type_doc_interv.selectedOptionValue || 'Vue Éclatée' }},
   {{ (inp_nom_eclate_interv.text || '').trim() || 'Vue éclatée (Web)' }},
   CASE WHEN {{ inp_lien_eclate_interv.text }} ILIKE '%drive.google.com%' THEN 'PDF_DRIVE' ELSE 'LIEN_WEB' END,
   (regexp_match({{ inp_lien_eclate_interv.text }}, '/d/([a-zA-Z0-9_-]+)'))[1],
