@@ -38,7 +38,7 @@
   "mobileTopRow": 6,
   "needsErrorInfo": false,
   "options": "[\n  { \"label\": \"🏷️ Photo Plaque\", \"value\": \"Photo Plaque\" },\n  { \"label\": \"📄 Rapport Diag\", \"value\": \"Rapport Diag\" },\n  { \"label\": \"📘 Doc Technique\", \"value\": \"Doc Technique\" },\n  { \"label\": \"📎 Autre\", \"value\": \"Autre\" }\n]",
-  "originalBottomRow": 8,
+  "originalBottomRow": 6,
   "originalTopRow": 0,
   "parentColumnSpace": 18.78125,
   "parentId": "f9gwe37gbw",

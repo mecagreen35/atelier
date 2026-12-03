@@ -21,7 +21,7 @@
       "httpMethod": "POST",
       "httpVersion": "HTTP11",
       "paginationType": "NONE",
-      "path": "/delete-doc-article{{ (appsmith.URL.queryParams.branch || '').toUpperCase() === 'DEV' ? '-dev' : '' }}",
+      "path": "/webhook/delete-doc-article{{ (appsmith.URL.queryParams.branch || '').toUpperCase() === 'DEV' ? '-dev' : '' }}",
       "pluginSpecifiedTemplates": [
         {
           "value": true

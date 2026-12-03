@@ -1,0 +1,30 @@
+INSERT INTO public."Documents_Articles" (
+  "ID_Article",
+  "Marque",
+  "Modele",
+  "Type_Document",
+  "Nom_Document",
+  "Type_Source",
+  "Drive_File_ID",
+  "Lien_Document"
+)
+VALUES (
+  COALESCE(
+    NULLIF(TRIM({{ Get_Detail_Intervention.data[0]?.ID_Article || '' }}), ''),
+    (
+      SELECT a."ID_Article"
+      FROM public."ARTICLES" a
+      WHERE NULLIF(TRIM({{ Get_Detail_Intervention.data[0]?.Modele || '' }}), '') IS NOT NULL
+        AND UPPER(TRIM(COALESCE(a."Modele", ''))) = UPPER(TRIM({{ Get_Detail_Intervention.data[0]?.Modele || '' }}))
+        AND UPPER(TRIM(COALESCE(a."Marque", ''))) = UPPER(TRIM({{ Get_Detail_Intervention.data[0]?.Marque || '' }}))
+      LIMIT 1
+    )
+  ),
+  NULLIF(TRIM({{ Get_Detail_Intervention.data[0]?.Marque || '' }}), ''),
+  NULLIF(TRIM({{ Get_Detail_Intervention.data[0]?.Modele || '' }}), ''),
+  'Vue Éclatée',
+  {{ NULLIF(TRIM(inp_nom_eclate_interv.text), '') || 'Vue éclatée (Web)' }},
+  CASE WHEN {{ inp_lien_eclate_interv.text }} ILIKE '%drive.google.com%' THEN 'PDF_DRIVE' ELSE 'LIEN_WEB' END,
+  (regexp_match({{ inp_lien_eclate_interv.text }}, '/d/([a-zA-Z0-9_-]+)'))[1],
+  TRIM({{ inp_lien_eclate_interv.text }})
+);

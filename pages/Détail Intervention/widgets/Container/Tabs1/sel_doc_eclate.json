@@ -2,9 +2,9 @@
   "accentColor": "{{appsmith.theme.colors.primaryColor}}",
   "animateLoading": true,
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-  "bottomRow": 4,
+  "bottomRow": 19,
   "boxShadow": "none",
-  "defaultOptionValue": "{{ ((options, serverSideFiltering) => (  Get_Docs_Eclates_Intervention.data?.[0]?.ID_Document || '' ))(Select1.options, Select1.serverSideFiltering) }}",
+  "defaultOptionValue": "{{ ((options, serverSideFiltering) => (  Get_Docs_Eclates_Intervention.data?.[0]?.ID_Document || '' ))(sel_doc_eclate.options, sel_doc_eclate.serverSideFiltering) }}",
   "dynamicBindingPathList": [
     {
       "key": "accentColor"
@@ -23,6 +23,12 @@
   "dynamicPropertyPathList": [
     {
       "key": "sourceData"
+    },
+    {
+      "key": "optionLabel"
+    },
+    {
+      "key": "optionValue"
     }
   ],
   "dynamicTriggerPathList": [],
@@ -34,10 +40,10 @@
   "key": "m2dxu21wtd",
   "labelAlignment": "left",
   "labelPosition": "Left",
-  "labelText": "Label",
+  "labelText": "Type document",
   "labelTextSize": "0.875rem",
   "labelWidth": 5,
-  "leftColumn": 15,
+  "leftColumn": 24,
   "maxDynamicHeight": 9000,
   "minDynamicHeight": 4,
   "minWidth": 450,
@@ -46,18 +52,18 @@
   "mobileRightColumn": 35,
   "mobileTopRow": 0,
   "needsErrorInfo": false,
-  "optionLabel": "name",
-  "optionValue": "code",
+  "optionLabel": "label",
+  "optionValue": "value",
   "parentColumnSpace": 20.203125,
   "parentId": "lmkgatawua",
   "parentRowSpace": 10,
   "placeholderText": "Select option",
   "renderMode": "CANVAS",
   "responsiveBehavior": "fill",
-  "rightColumn": 35,
+  "rightColumn": 44,
   "serverSideFiltering": false,
   "sourceData": "{{\n  (Get_Docs_Eclates_Intervention.data || []).map(d => ({\n    label: `[${d.Type_Document}] ${d.Nom_Document}`,\n    value: d.ID_Document\n  }))\n}}",
-  "topRow": 0,
+  "topRow": 15,
   "type": "SELECT_WIDGET",
   "version": 1,
   "widgetId": "b8e78rv9lu",

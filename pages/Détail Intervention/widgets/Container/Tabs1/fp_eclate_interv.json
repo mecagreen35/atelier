@@ -1,0 +1,64 @@
+{
+  "allowedFileTypes": [],
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 5,
+  "boxShadow": "none",
+  "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+  "dynamicBindingPathList": [
+    {
+      "key": "buttonColor"
+    },
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "isDisabled"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "isDisabled"
+    },
+    {
+      "key": "onFilesSelected"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onFilesSelected"
+    }
+  ],
+  "dynamicTyping": true,
+  "fileDataType": "Base64",
+  "files": [],
+  "isDefaultClickDisabled": true,
+  "isDisabled": "{{ !Get_Detail_Intervention.data[0]?.ID_Article && !Get_Detail_Intervention.data[0]?.Modele }}",
+  "isLoading": false,
+  "isRequired": false,
+  "isVisible": true,
+  "key": "jhiymaej0h",
+  "label": "➕ PDF Éclatée",
+  "leftColumn": 0,
+  "maxFileSize": "100",
+  "maxNumFiles": "10",
+  "minWidth": 120,
+  "mobileBottomRow": 4,
+  "mobileLeftColumn": 0,
+  "mobileRightColumn": 16,
+  "mobileTopRow": 0,
+  "needsErrorInfo": false,
+  "onFilesSelected": "{{\n  (async () => {\n    const inter = Get_Detail_Intervention.data?.[0];\n    const fichiers = fp_eclate_interv.files || [];\n    if (!inter || (!inter.ID_Article && !inter.Modele) || fichiers.length === 0) return;\n\n    try {\n      showAlert(`Envoi de ${fichiers.length} éclaté(s) pour ${inter.Marque || ''} ${inter.Modele || ''}...`, 'info');\n      for (const f of fichiers) {\n        await Upload_Doc_Eclate_Intervention.run({\n          id_article: inter.ID_Article || '',\n          marque: inter.Marque || '',\n          modele: inter.Modele || '',\n          type_document: 'Vue Éclatée',\n          nom_fichier: f.name,\n          type_mime: f.type,\n          taille_octets: f.size,\n          fichier_base64: f.data\n        });\n      }\n      await resetWidget('fp_eclate_interv', true);\n      await Get_Docs_Eclates_Intervention.run();\n      showAlert('Vue éclatée enregistrée et partagée pour ce modèle !', 'success');\n    } catch (err) {\n      showAlert(\"Erreur lors de l'envoi : \" + (err.message || err), 'error');\n    }\n  })()\n}}",
+  "parentColumnSpace": 20.203125,
+  "parentId": "lmkgatawua",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "hug",
+  "rightColumn": 59,
+  "selectedFiles": [],
+  "topRow": 1,
+  "type": "FILE_PICKER_WIDGET_V2",
+  "version": 1,
+  "widgetId": "qfuyxrfg11",
+  "widgetName": "fp_eclate_interv"
+}

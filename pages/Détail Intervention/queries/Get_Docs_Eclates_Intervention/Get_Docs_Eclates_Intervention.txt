@@ -4,10 +4,22 @@ SELECT
   da."Nom_Document",
   da."Type_Source",
   da."Drive_File_ID",
-  da."Lien_Document"
+  da."Lien_Document",
+  da."Date_Ajout"
 FROM public."Documents_Articles" da
-JOIN public."Parc_Materiel" pm ON pm."ID_Article" = da."ID_Article"
-WHERE pm."ID_Machine" = {{ Get_Detail_Intervention.data[0]?.ID_Machine || '' }}
+JOIN public."Parc_Materiel" pm
+  ON pm."ID_Machine" = {{ Get_Detail_Intervention.data[0]?.ID_Machine || '' }}
+WHERE
+  (pm."ID_Article" IS NOT NULL AND da."ID_Article" = pm."ID_Article")
+  OR (
+    NULLIF(TRIM(COALESCE(pm."Modele", '')), '') IS NOT NULL
+    AND UPPER(TRIM(COALESCE(da."Modele", ''))) = UPPER(TRIM(pm."Modele"))
+    AND (
+      NULLIF(TRIM(COALESCE(pm."Marque", '')), '') IS NULL
+      OR NULLIF(TRIM(COALESCE(da."Marque", '')), '') IS NULL
+      OR UPPER(TRIM(da."Marque")) = UPPER(TRIM(pm."Marque"))
+    )
+  )
 ORDER BY
   CASE da."Type_Document"
     WHEN 'Vue Éclatée' THEN 1

@@ -1,0 +1,61 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 10,
+  "boxShadow": "none",
+  "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+  "buttonVariant": "PRIMARY",
+  "disabledWhenInvalid": false,
+  "dynamicBindingPathList": [
+    {
+      "key": "buttonColor"
+    },
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "isDisabled"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "isDisabled"
+    },
+    {
+      "key": "onClick"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "isDefaultClickDisabled": true,
+  "isDisabled": "{{ (!Get_Detail_Intervention.data[0]?.ID_Article && !Get_Detail_Intervention.data[0]?.Modele) || !inp_lien_eclate_interv.text?.trim() }}",
+  "isLoading": false,
+  "isVisible": true,
+  "key": "lbmx9ge62b",
+  "leftColumn": 41,
+  "minWidth": 120,
+  "mobileBottomRow": 10,
+  "mobileLeftColumn": 41,
+  "mobileRightColumn": 57,
+  "mobileTopRow": 6,
+  "needsErrorInfo": false,
+  "onClick": "{{\n  (async () => {\n    if (!inp_lien_eclate_interv.text?.trim()) return;\n    try {\n      await Insert_Lien_Eclate_Interventio.run();\n      await resetWidget('inp_nom_eclate_interv', true);\n      await resetWidget('inp_lien_eclate_interv', true);\n      await Get_Docs_Eclates_Intervention.run();\n      showAlert('Lien éclaté enregistré et partagé pour ce modèle !', 'success');\n    } catch (err) {\n      showAlert(\"Erreur lors de l'ajout : \" + (err.message || err), 'error');\n    }\n  })()\n}}",
+  "parentColumnSpace": 20.203125,
+  "parentId": "lmkgatawua",
+  "parentRowSpace": 10,
+  "placement": "CENTER",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": false,
+  "responsiveBehavior": "hug",
+  "rightColumn": 57,
+  "text": "+ Lien",
+  "topRow": 6,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "i7na9zkrg4",
+  "widgetName": "btn_ajouter_lien_interv"
+}

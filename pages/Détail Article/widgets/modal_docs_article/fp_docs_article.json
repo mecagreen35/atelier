@@ -1,0 +1,58 @@
+{
+  "allowedFileTypes": [],
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 19,
+  "boxShadow": "none",
+  "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+  "dynamicBindingPathList": [
+    {
+      "key": "buttonColor"
+    },
+    {
+      "key": "borderRadius"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "onFilesSelected"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onFilesSelected"
+    }
+  ],
+  "dynamicTyping": true,
+  "fileDataType": "Base64",
+  "files": [],
+  "isDefaultClickDisabled": true,
+  "isDisabled": false,
+  "isLoading": false,
+  "isRequired": false,
+  "isVisible": true,
+  "key": "jhiymaej0h",
+  "label": "➕ Ajouter fichiers PDF (Google Drive)",
+  "leftColumn": 1,
+  "maxFileSize": "100",
+  "maxNumFiles": "10",
+  "minWidth": 120,
+  "mobileBottomRow": 18,
+  "mobileLeftColumn": 1,
+  "mobileRightColumn": 17,
+  "mobileTopRow": 14,
+  "needsErrorInfo": false,
+  "onFilesSelected": "{{\n  (async () => {\n    const idArticle = Get_Detail_Article.data?.[0]?.ID_Article;\n    const typeDoc = rad_type_doc_article.selectedOptionValue || 'Vue Éclatée';\n    const fichiers = fp_docs_article.files || [];\n    if (!idArticle || fichiers.length === 0) return;\n\n    try {\n      showAlert(`Envoi de ${fichiers.length} fichier(s) vers Google Drive...`, 'info');\n      for (const f of fichiers) {\n        await Upload_Doc_Article.run({\n          id_article: idArticle,\n          type_document: typeDoc,\n          nom_fichier: f.name,\n          type_mime: f.type,\n          taille_octets: f.size,\n          fichier_base64: f.data\n        });\n      }\n      await resetWidget('fp_docs_article', true);\n      await Get_Docs_Article.run();\n      await Get_Detail_Article.run();\n      showAlert('Document(s) ajouté(s) avec succès !', 'success');\n    } catch (err) {\n      showAlert(\"Erreur lors de l'envoi : \" + (err.message || err), 'error');\n    }\n  })()\n}}",
+  "parentColumnSpace": 14.875,
+  "parentId": "tat3l6oup3",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "hug",
+  "rightColumn": 63,
+  "selectedFiles": [],
+  "topRow": 14,
+  "type": "FILE_PICKER_WIDGET_V2",
+  "version": 1,
+  "widgetId": "abvya56dzu",
+  "widgetName": "fp_docs_article"
+}

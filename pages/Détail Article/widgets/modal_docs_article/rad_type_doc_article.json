@@ -1,0 +1,53 @@
+{
+  "accentColor": "{{appsmith.theme.colors.primaryColor}}",
+  "alignment": "left",
+  "animateLoading": true,
+  "bottomRow": 12,
+  "boxShadow": "none",
+  "defaultOptionValue": "Vue Éclatée",
+  "dynamicBindingPathList": [
+    {
+      "key": "accentColor"
+    }
+  ],
+  "dynamicHeight": "AUTO_HEIGHT",
+  "dynamicPropertyPathList": [
+    {
+      "key": "options"
+    }
+  ],
+  "dynamicTriggerPathList": [],
+  "flexVerticalAlignment": "start",
+  "isDisabled": false,
+  "isInline": true,
+  "isLoading": false,
+  "isRequired": false,
+  "isVisible": true,
+  "key": "peroqgq04a",
+  "label": "Type de document",
+  "labelAlignment": "left",
+  "labelPosition": "Top",
+  "labelTextSize": "0.875rem",
+  "labelWidth": 5,
+  "leftColumn": 1,
+  "maxDynamicHeight": 9000,
+  "minDynamicHeight": 4,
+  "mobileBottomRow": 12,
+  "mobileLeftColumn": 1,
+  "mobileRightColumn": 21,
+  "mobileTopRow": 6,
+  "needsErrorInfo": false,
+  "options": "[\n  { \"label\": \"📄 Vue Éclatée\", \"value\": \"Vue Éclatée\" },\n  { \"label\": \"📘 Doc Technique\", \"value\": \"Doc Technique\" },\n  { \"label\": \"🔧 Manuel Atelier\", \"value\": \"Manuel Atelier\" },\n  { \"label\": \"🌐 Lien Web\", \"value\": \"Lien Web\" }\n]",
+  "originalBottomRow": 14,
+  "originalTopRow": 6,
+  "parentColumnSpace": 14.875,
+  "parentId": "tat3l6oup3",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "rightColumn": 63,
+  "topRow": 6,
+  "type": "RADIO_GROUP_WIDGET",
+  "version": 1,
+  "widgetId": "r0oxlt3cbt",
+  "widgetName": "rad_type_doc_article"
+}

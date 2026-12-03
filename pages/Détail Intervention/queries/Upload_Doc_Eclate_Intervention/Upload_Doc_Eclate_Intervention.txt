@@ -1,0 +1,10 @@
+{
+  "id_article": {{ this.params.id_article || "" }},
+  "marque": {{ this.params.marque || "" }},
+  "modele": {{ this.params.modele || "" }},
+  "type_document": {{ this.params.type_document || "Vue Éclatée" }},
+  "nom_fichier": {{ this.params.nom_fichier }},
+  "type_mime": {{ this.params.type_mime }},
+  "taille_octets": {{ this.params.taille_octets }},
+  "fichier_base64": {{ this.params.fichier_base64 }}
+}

@@ -1,0 +1,61 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 26,
+  "boxShadow": "none",
+  "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+  "buttonVariant": "SECONDARY",
+  "disabledWhenInvalid": false,
+  "dynamicBindingPathList": [
+    {
+      "key": "buttonColor"
+    },
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "isDisabled"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "isDisabled"
+    },
+    {
+      "key": "onClick"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "isDefaultClickDisabled": true,
+  "isDisabled": "{{ !inp_lien_eclate.text?.trim() }}",
+  "isLoading": false,
+  "isVisible": true,
+  "key": "lbmx9ge62b",
+  "leftColumn": 45,
+  "minWidth": 120,
+  "mobileBottomRow": 26,
+  "mobileLeftColumn": 42,
+  "mobileRightColumn": 58,
+  "mobileTopRow": 22,
+  "needsErrorInfo": false,
+  "onClick": "{{\n  (async () => {\n    if (!inp_lien_eclate.text?.trim()) return;\n    try {\n      await Insert_Lien_Doc_Article.run();\n      await resetWidget('inp_nom_lien_article', true);\n      await resetWidget('inp_lien_eclate', true);\n      await Get_Docs_Article.run();\n      await Get_Detail_Article.run();\n      showAlert('Lien ajouté avec succès !', 'success');\n    } catch (err) {\n      showAlert(\"Erreur lors de l'ajout : \" + (err.message || err), 'error');\n    }\n  })()\n}}",
+  "parentColumnSpace": 14.875,
+  "parentId": "tat3l6oup3",
+  "parentRowSpace": 10,
+  "placement": "CENTER",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": false,
+  "responsiveBehavior": "hug",
+  "rightColumn": 61,
+  "text": "+ Ajouter lien",
+  "topRow": 21,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "qkoyy7qxys",
+  "widgetName": "btn_ajouter_lien_article"
+}

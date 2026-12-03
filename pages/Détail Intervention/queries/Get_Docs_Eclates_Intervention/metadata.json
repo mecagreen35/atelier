@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "SELECT\n  da.\"ID_Document\",\n  da.\"Type_Document\",\n  da.\"Nom_Document\",\n  da.\"Type_Source\",\n  da.\"Drive_File_ID\",\n  da.\"Lien_Document\"\nFROM public.\"Documents_Articles\" da\nJOIN public.\"Parc_Materiel\" pm ON pm.\"ID_Article\" = da.\"ID_Article\"\nWHERE pm.\"ID_Machine\" = {{ Get_Detail_Intervention.data[0]?.ID_Machine || '' }}\nORDER BY\n  CASE da.\"Type_Document\"\n    WHEN 'Vue Éclatée' THEN 1\n    WHEN 'Doc Technique' THEN 2\n    ELSE 3\n  END,\n  da.\"Date_Ajout\" DESC;",
+      "body": "SELECT\n  da.\"ID_Document\",\n  da.\"Type_Document\",\n  da.\"Nom_Document\",\n  da.\"Type_Source\",\n  da.\"Drive_File_ID\",\n  da.\"Lien_Document\",\n  da.\"Date_Ajout\"\nFROM public.\"Documents_Articles\" da\nJOIN public.\"Parc_Materiel\" pm\n  ON pm.\"ID_Machine\" = {{ Get_Detail_Intervention.data[0]?.ID_Machine || '' }}\nWHERE\n  (pm.\"ID_Article\" IS NOT NULL AND da.\"ID_Article\" = pm.\"ID_Article\")\n  OR (\n    NULLIF(TRIM(COALESCE(pm.\"Modele\", '')), '') IS NOT NULL\n    AND UPPER(TRIM(COALESCE(da.\"Modele\", ''))) = UPPER(TRIM(pm.\"Modele\"))\n    AND (\n      NULLIF(TRIM(COALESCE(pm.\"Marque\", '')), '') IS NULL\n      OR NULLIF(TRIM(COALESCE(da.\"Marque\", '')), '') IS NULL\n      OR UPPER(TRIM(da.\"Marque\")) = UPPER(TRIM(pm.\"Marque\"))\n    )\n  )\nORDER BY\n  CASE da.\"Type_Document\"\n    WHEN 'Vue Éclatée' THEN 1\n    WHEN 'Doc Technique' THEN 2\n    ELSE 3\n  END,\n  da.\"Date_Ajout\" DESC;",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [
@@ -29,7 +29,7 @@
     ],
     "name": "Get_Docs_Eclates_Intervention",
     "pageId": "Détail Intervention",
-    "runBehaviour": "AUTOMATIC",
-    "userSetOnLoad": false
+    "runBehaviour": "MANUAL",
+    "userSetOnLoad": true
   }
 }
