@@ -1,7 +1,7 @@
 {
   "animateLoading": true,
   "bottomRow": 172,
-  "docUrl": "{{\n  (() => {\n    const url = Get_Detail_Intervention.data?.[0]?.Lien_Eclate || '';\n    const match = url.match(/\\/d\\/([a-zA-Z0-9_-]+)/);\n    return match ? `https://drive.google.com/file/d/${match[1]}/preview` : '';\n  })()\n}}",
+  "docUrl": "{{\n  (() => {\n    const doc = (Get_Docs_Eclates_Intervention.data || []).find(d => d.ID_Document === sel_doc_eclate.selectedOptionValue);\n    if (!doc || doc.Type_Source !== 'PDF_DRIVE') return '';\n    return doc.Drive_File_ID\n      ? `https://drive.google.com/file/d/${doc.Drive_File_ID}/preview`\n      : doc.Lien_Document;\n  })()\n}}",
   "dynamicBindingPathList": [
     {
       "key": "isVisible"
@@ -19,7 +19,7 @@
   "flexVerticalAlignment": "start",
   "isCanvas": false,
   "isLoading": false,
-  "isVisible": "{{ Get_Detail_Intervention.data?.[0]?.Type_Eclate === 'PDF_DRIVE' }}",
+  "isVisible": "{{\n  ((Get_Docs_Eclates_Intervention.data || []).find(d => d.ID_Document === sel_doc_eclate.selectedOptionValue)?.Type_Source) === 'PDF_DRIVE'\n}}",
   "key": "1ujuus4ett",
   "leftColumn": 0,
   "mobileBottomRow": 42,

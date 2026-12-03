@@ -39,7 +39,7 @@
   "mobileRightColumn": 22,
   "mobileTopRow": 0,
   "needsErrorInfo": false,
-  "onClick": "{{ navigateTo(Get_Detail_Intervention.data[0].Lien_Eclate, {}, 'NEW_WINDOW') }}",
+  "onClick": "{{\n  (() => {\n    const doc = (Get_Docs_Eclates_Intervention.data || []).find(d => d.ID_Document === sel_doc_eclate.selectedOptionValue);\n    if (!doc) return;\n    const url = doc.Drive_File_ID\n      ? `https://drive.google.com/file/d/${doc.Drive_File_ID}/view`\n      : doc.Lien_Document;\n    navigateTo(url, {}, 'NEW_WINDOW');\n  })()\n}}",
   "parentColumnSpace": 11.75,
   "parentId": "lmkgatawua",
   "parentRowSpace": 10,

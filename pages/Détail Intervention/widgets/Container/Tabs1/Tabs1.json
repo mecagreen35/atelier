@@ -5,12 +5,12 @@
   "borderColor": "#E0DEDE",
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
   "borderWidth": 1,
-  "bottomRow": 171,
+  "bottomRow": 252,
   "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
   "children": [
     {
       "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-      "bottomRow": 930,
+      "bottomRow": 1740,
       "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
       "canExtend": true,
       "detachFromLayout": true,
@@ -56,7 +56,7 @@
     },
     {
       "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-      "bottomRow": 1720,
+      "bottomRow": 1740,
       "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
       "canExtend": true,
       "detachFromLayout": true,
@@ -101,7 +101,7 @@
       "widgetName": "Canvas18"
     }
   ],
-  "defaultTab": "Tab 1",
+  "defaultTab": "🛠️ Lignes Articles",
   "dynamicBindingPathList": [
     {
       "key": "accentColor"
@@ -114,7 +114,16 @@
     }
   ],
   "dynamicHeight": "AUTO_HEIGHT",
-  "dynamicTriggerPathList": [],
+  "dynamicPropertyPathList": [
+    {
+      "key": "onTabSelected"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onTabSelected"
+    }
+  ],
   "flexVerticalAlignment": "stretch",
   "isCanvas": true,
   "isLoading": false,
@@ -129,7 +138,8 @@
   "mobileRightColumn": 24,
   "mobileTopRow": 76,
   "needsErrorInfo": false,
-  "originalBottomRow": 171,
+  "onTabSelected": "{{\n  if (Tabs1.selectedTab === '📄 Vue éclatée') {\n    Get_Docs_Eclates_Intervention.run();\n  }\n}}",
+  "originalBottomRow": 252,
   "originalTopRow": 74,
   "parentColumnSpace": 17.5,
   "parentId": "qtfkaputsl",

@@ -1,0 +1,17 @@
+SELECT
+  da."ID_Document",
+  da."Type_Document",
+  da."Nom_Document",
+  da."Type_Source",
+  da."Drive_File_ID",
+  da."Lien_Document"
+FROM public."Documents_Articles" da
+JOIN public."Parc_Materiel" pm ON pm."ID_Article" = da."ID_Article"
+WHERE pm."ID_Machine" = {{ Get_Detail_Intervention.data[0]?.ID_Machine || '' }}
+ORDER BY
+  CASE da."Type_Document"
+    WHEN 'Vue Éclatée' THEN 1
+    WHEN 'Doc Technique' THEN 2
+    ELSE 3
+  END,
+  da."Date_Ajout" DESC;

@@ -1,0 +1,4 @@
+{
+  "id_document": {{ this.params.id_document }},
+  "drive_file_id": {{ this.params.drive_file_id || "" }}
+}

@@ -1,0 +1,11 @@
+SELECT
+  "ID_Document",
+  "Type_Document",
+  "Nom_Document",
+  "Type_Source",
+  "Drive_File_ID",
+  "Lien_Document",
+  "Date_Ajout"
+FROM public."Documents_Articles"
+WHERE "ID_Article" = {{ Get_Detail_Article.data[0]?.ID_Article || '' }}
+ORDER BY "Date_Ajout" DESC;
