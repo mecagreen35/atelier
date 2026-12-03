@@ -1,29 +1,170 @@
-SELECT
-  da."ID_Document",
-  da."Type_Document",
-  da."Nom_Document",
-  da."Type_Source",
-  da."Drive_File_ID",
-  da."Lien_Document",
-  da."Date_Ajout"
-FROM public."Documents_Articles" da
-JOIN public."Parc_Materiel" pm
-  ON pm."ID_Machine" = {{ Get_Detail_Intervention.data[0]?.ID_Machine || '' }}
-WHERE
-  (pm."ID_Article" IS NOT NULL AND da."ID_Article" = pm."ID_Article")
-  OR (
-    NULLIF(TRIM(COALESCE(pm."Modele", '')), '') IS NOT NULL
-    AND UPPER(TRIM(COALESCE(da."Modele", ''))) = UPPER(TRIM(pm."Modele"))
-    AND (
-      NULLIF(TRIM(COALESCE(pm."Marque", '')), '') IS NULL
-      OR NULLIF(TRIM(COALESCE(da."Marque", '')), '') IS NULL
-      OR UPPER(TRIM(da."Marque")) = UPPER(TRIM(pm."Marque"))
-    )
+WITH machine AS (
+  SELECT
+    pm."ID_Machine",
+    pm."ID_Article",
+    REGEXP_REPLACE(UPPER(COALESCE(pm."Marque", '')), '[^A-Z0-9]', '', 'g') AS marque_norm,
+    REGEXP_REPLACE(UPPER(COALESCE(pm."Modele", '')), '[^A-Z0-9]', '', 'g') AS modele_norm
+  FROM public."Parc_Materiel" pm
+  WHERE pm."ID_Machine" = {{ Get_Detail_Intervention.data[0]?.ID_Machine || '' }}
+),
+valides AS (
+  -- 1. Documents explicitement validés pour cette machine
+  SELECT
+    'DOC:' || da."ID_Document"::text AS "ID_Selection",
+    da."ID_Document"::text AS "ID_Document",
+    md."ID_Lien"::text AS "ID_Lien",
+    'VALIDE'::text AS "Categorie_Affichage",
+    md."Origine"::text AS "Origine",
+    da."Type_Document",
+    da."Nom_Document",
+    da."Modele" AS "Modele_Doc",
+    da."Type_Source",
+    da."Drive_File_ID",
+    da."Lien_Document",
+    md."Note_IA",
+    da."Date_Ajout"
+  FROM public."Machines_Documents" md
+  JOIN machine m ON m."ID_Machine" = md."ID_Machine"
+  JOIN public."Documents_Articles" da ON da."ID_Document" = md."ID_Document"
+  WHERE md."Statut" = 'VALIDE'
+
+  UNION ALL
+
+  -- 2. Documents hérités automatiquement de la fiche article (sauf si détachés/rejetés)
+  SELECT
+    'DOC:' || da."ID_Document"::text AS "ID_Selection",
+    da."ID_Document"::text AS "ID_Document",
+    NULL::text AS "ID_Lien",
+    'VALIDE'::text AS "Categorie_Affichage",
+    'ARTICLE'::text AS "Origine",
+    da."Type_Document",
+    da."Nom_Document",
+    da."Modele" AS "Modele_Doc",
+    da."Type_Source",
+    da."Drive_File_ID",
+    da."Lien_Document",
+    NULL::text AS "Note_IA",
+    da."Date_Ajout"
+  FROM public."Documents_Articles" da
+  JOIN machine m ON m."ID_Article" IS NOT NULL AND da."ID_Article" = m."ID_Article"
+  WHERE NOT EXISTS (
+    SELECT 1
+    FROM public."Machines_Documents" md
+    WHERE md."ID_Machine" = m."ID_Machine"
+      AND md."ID_Document" = da."ID_Document"
   )
+),
+etat AS (
+  SELECT
+    EXISTS (SELECT 1 FROM valides) AS a_des_valides,
+    {{ Boolean(typeof sw_autres_docs !== 'undefined' && sw_autres_docs.isSwitchedOn) }} AS afficher_autres
+),
+suggestions_ia AS (
+  SELECT
+    COALESCE('DOC:' || da."ID_Document"::text, 'LIEN:' || md."ID_Lien"::text) AS "ID_Selection",
+    da."ID_Document"::text AS "ID_Document",
+    md."ID_Lien"::text AS "ID_Lien",
+    'SUGGESTION_IA'::text AS "Categorie_Affichage",
+    md."Origine"::text AS "Origine",
+    COALESCE(da."Type_Document", md."Type_Document", 'Vue Éclatée') AS "Type_Document",
+    COALESCE(da."Nom_Document", md."Nom_Propose", 'Document proposé par IA') AS "Nom_Document",
+    da."Modele" AS "Modele_Doc",
+    COALESCE(da."Type_Source", CASE WHEN md."Lien_Web_Propose" ILIKE '%drive.google.com%' THEN 'PDF_DRIVE' ELSE 'LIEN_WEB' END) AS "Type_Source",
+    COALESCE(da."Drive_File_ID", (regexp_match(md."Lien_Web_Propose", '/d/([a-zA-Z0-9_-]+)'))[1]) AS "Drive_File_ID",
+    COALESCE(da."Lien_Document", md."Lien_Web_Propose") AS "Lien_Document",
+    md."Note_IA",
+    COALESCE(da."Date_Ajout", md."Date_Creation") AS "Date_Ajout"
+  FROM public."Machines_Documents" md
+  JOIN machine m ON m."ID_Machine" = md."ID_Machine"
+  CROSS JOIN etat e
+  LEFT JOIN public."Documents_Articles" da ON da."ID_Document" = md."ID_Document"
+  WHERE md."Statut" = 'SUGGESTION_IA'
+    AND (NOT e.a_des_valides OR e.afficher_autres)
+),
+suppositions AS (
+  SELECT
+    'DOC:' || da."ID_Document"::text AS "ID_Selection",
+    da."ID_Document"::text AS "ID_Document",
+    NULL::text AS "ID_Lien",
+    'SUPPOSITION'::text AS "Categorie_Affichage",
+    'MODELE_PROCHE'::text AS "Origine",
+    da."Type_Document",
+    da."Nom_Document",
+    da."Modele" AS "Modele_Doc",
+    da."Type_Source",
+    da."Drive_File_ID",
+    da."Lien_Document",
+    NULL::text AS "Note_IA",
+    da."Date_Ajout"
+  FROM public."Documents_Articles" da
+  CROSS JOIN machine m
+  CROSS JOIN etat e
+  WHERE (NOT e.a_des_valides OR e.afficher_autres)
+    AND NOT EXISTS (
+      SELECT 1 FROM valides v WHERE v."ID_Document" = da."ID_Document"::text
+    )
+    AND NOT EXISTS (
+      SELECT 1 FROM public."Machines_Documents" md
+      WHERE md."ID_Machine" = m."ID_Machine"
+        AND md."ID_Document" = da."ID_Document"
+    )
+    AND m.modele_norm <> ''
+    AND REGEXP_REPLACE(UPPER(COALESCE(da."Modele", '')), '[^A-Z0-9]', '', 'g') <> ''
+    AND (
+      -- Modèle identique (sans espaces/tirets)
+      (
+        REGEXP_REPLACE(UPPER(COALESCE(da."Modele", '')), '[^A-Z0-9]', '', 'g') = m.modele_norm
+        AND (
+          m.marque_norm = ''
+          OR REGEXP_REPLACE(UPPER(COALESCE(da."Marque", '')), '[^A-Z0-9]', '', 'g') = ''
+          OR REGEXP_REPLACE(UPPER(COALESCE(da."Marque", '')), '[^A-Z0-9]', '', 'g') = m.marque_norm
+        )
+      )
+      -- Ou variante proche (même Marque + même préfixe sur >= 4 caractères)
+      OR (
+        m.marque_norm <> ''
+        AND REGEXP_REPLACE(UPPER(COALESCE(da."Marque", '')), '[^A-Z0-9]', '', 'g') = m.marque_norm
+        AND LENGTH(m.modele_norm) >= 4
+        AND LENGTH(REGEXP_REPLACE(UPPER(COALESCE(da."Modele", '')), '[^A-Z0-9]', '', 'g')) >= 4
+        AND (
+          REGEXP_REPLACE(UPPER(COALESCE(da."Modele", '')), '[^A-Z0-9]', '', 'g') LIKE m.modele_norm || '%'
+          OR m.modele_norm LIKE REGEXP_REPLACE(UPPER(COALESCE(da."Modele", '')), '[^A-Z0-9]', '', 'g') || '%'
+        )
+      )
+    )
+),
+tous AS (
+  SELECT * FROM valides
+  UNION ALL
+  SELECT * FROM suggestions_ia
+  UNION ALL
+  SELECT * FROM suppositions
+)
+SELECT
+  t.*,
+  CASE
+    WHEN t."Drive_File_ID" IS NOT NULL THEN 'https://drive.google.com/file/d/' || t."Drive_File_ID" || '/preview'
+    ELSE t."Lien_Document"
+  END AS "Url_Preview",
+  CASE
+    WHEN t."Drive_File_ID" IS NOT NULL THEN 'https://drive.google.com/file/d/' || t."Drive_File_ID" || '/view'
+    ELSE t."Lien_Document"
+  END AS "Url_Ouverture"
+FROM tous t
 ORDER BY
-  CASE da."Type_Document"
+  CASE t."Categorie_Affichage"
+    WHEN 'VALIDE' THEN 1
+    WHEN 'SUGGESTION_IA' THEN 2
+    ELSE 3
+  END,
+  CASE t."Origine"
+    WHEN 'IA_BASE' THEN 1
+    WHEN 'IA_WEB' THEN 2
+    ELSE 3
+  END,
+  CASE t."Type_Document"
     WHEN 'Vue Éclatée' THEN 1
     WHEN 'Doc Technique' THEN 2
     ELSE 3
   END,
-  da."Date_Ajout" DESC;
+  t."Date_Ajout" DESC;
