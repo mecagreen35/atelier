@@ -138,7 +138,7 @@
   "mobileRightColumn": 24,
   "mobileTopRow": 76,
   "needsErrorInfo": false,
-  "onTabSelected": "{{ if (Tabs1.selectedTab === '📄 Vue éclatée') { Get_Docs_Eclates_Intervention.run(); } }}",
+  "onTabSelected": "{{\n  (Tabs1.selectedTab || '').includes('Vue éclatée')\n    ? Get_Docs_Eclates_Intervention.run()\n    : null\n}}",
   "originalBottomRow": 268,
   "originalTopRow": 74,
   "parentColumnSpace": 17.5,
