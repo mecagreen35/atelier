@@ -1,7 +1,7 @@
 {
   "animateLoading": true,
   "bottomRow": 188,
-  "bottomRowBeforeCollapse": 172,
+  "bottomRowBeforeCollapse": 188,
   "docUrl": "{{\n  (() => {\n    const doc = (Get_Docs_Eclates_Intervention.data || []).find(d => d.ID_Document === sel_doc_eclate.selectedOptionValue);\n    if (!doc || doc.Type_Source !== 'PDF_DRIVE') return '';\n    return doc.Drive_File_ID\n      ? `https://drive.google.com/file/d/${doc.Drive_File_ID}/preview`\n      : doc.Lien_Document;\n  })()\n}}",
   "dynamicBindingPathList": [
     {
@@ -28,8 +28,8 @@
   "mobileRightColumn": 24,
   "mobileTopRow": 2,
   "needsErrorInfo": false,
-  "originalBottomRow": 172,
-  "originalTopRow": 4,
+  "originalBottomRow": 188,
+  "originalTopRow": 20,
   "parentColumnSpace": 17.1875,
   "parentId": "lmkgatawua",
   "parentRowSpace": 10,
@@ -37,7 +37,7 @@
   "responsiveBehavior": "fill",
   "rightColumn": 64,
   "topRow": 20,
-  "topRowBeforeCollapse": 4,
+  "topRowBeforeCollapse": 20,
   "type": "DOCUMENT_VIEWER_WIDGET",
   "version": 1,
   "widgetId": "k55k87m1tx",
