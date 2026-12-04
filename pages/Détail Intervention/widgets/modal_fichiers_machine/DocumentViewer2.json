@@ -1,6 +1,6 @@
 {
   "animateLoading": true,
-  "bottomRow": 126,
+  "bottomRow": 128,
   "docUrl": "{{ Table_fichiers_machine.selectedRow?.Lien_Apercu || '' }}",
   "dynamicBindingPathList": [
     {
@@ -35,7 +35,7 @@
   "renderMode": "CANVAS",
   "responsiveBehavior": "fill",
   "rightColumn": 64,
-  "topRow": 51,
+  "topRow": 53,
   "type": "DOCUMENT_VIEWER_WIDGET",
   "version": 1,
   "widgetId": "aiem3lbor0",

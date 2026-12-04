@@ -2,7 +2,7 @@
   "allowedFileTypes": [],
   "animateLoading": true,
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-  "bottomRow": 11,
+  "bottomRow": 13,
   "boxShadow": "none",
   "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
   "dynamicBindingPathList": [
@@ -58,7 +58,7 @@
   "responsiveBehavior": "hug",
   "rightColumn": 62,
   "selectedFiles": [],
-  "topRow": 7,
+  "topRow": 9,
   "type": "FILE_PICKER_WIDGET_V2",
   "version": 1,
   "widgetId": "7m4646ab3i",

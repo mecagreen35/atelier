@@ -2,6 +2,7 @@
   "animateLoading": true,
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
   "bottomRow": 29,
+  "bottomRowBeforeCollapse": 26,
   "boxShadow": "none",
   "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
   "buttonVariant": "SECONDARY",
@@ -15,6 +16,12 @@
     },
     {
       "key": "isVisible"
+    },
+    {
+      "key": "isDisabled"
+    },
+    {
+      "key": "text"
     }
   ],
   "dynamicPropertyPathList": [
@@ -23,6 +30,9 @@
     },
     {
       "key": "onClick"
+    },
+    {
+      "key": "isDisabled"
     }
   ],
   "dynamicTriggerPathList": [
@@ -31,7 +41,7 @@
     }
   ],
   "isDefaultClickDisabled": true,
-  "isDisabled": false,
+  "isDisabled": "{{ Archiver_PDF_IA.isLoading || Attribuer_Doc_Machine.isLoading }}",
   "isLoading": false,
   "isVisible": "{{ ['SUGGESTION_IA', 'SUPPOSITION'].includes(Get_Docs_Eclates_Intervention.data?.find(d => d.ID_Selection === sel_doc_eclate.selectedOptionValue)?.Categorie_Affichage) }}",
   "key": "tks09pax4r",
@@ -43,7 +53,7 @@
   "mobileRightColumn": 50,
   "mobileTopRow": 28,
   "needsErrorInfo": false,
-  "onClick": "{{\n  (async () => {\n    const doc = Get_Docs_Eclates_Intervention.data?.find(d => d.ID_Selection === sel_doc_eclate.selectedOptionValue);\n    if (!doc) return;\n    await Attribuer_Doc_Machine.run({\n      id_document: doc.ID_Document || '',\n      id_lien: doc.ID_Lien || '',\n      origine: doc.Origine || ''\n    });\n    await resetWidget('sw_autres_docs', true);\n    await Get_Docs_Eclates_Intervention.run();\n    await Get_Detail_Intervention.run();\n    showAlert('Document attribué définitivement à cette machine !', 'success');\n  })()\n}}",
+  "onClick": "{{\n  (async () => {\n    const doc = Get_Docs_Eclates_Intervention.data?.find(\n      d => d.ID_Selection === sel_doc_eclate.selectedOptionValue\n    );\n    const idMachine = Get_Detail_Intervention.data[0]?.ID_Machine;\n    if (!doc || !idMachine) return;\n\n    try {\n      if (!doc.ID_Document && doc.ID_Lien) {\n        // Piste IA Web : n8n télécharge le PDF sur Drive (ou sauvegarde le lien en secours) et valide\n        showAlert(\"Archivage du document vers Google Drive en cours...\", 'info');\n        const res = await Archiver_PDF_IA.run({\n          id_machine: idMachine,\n          id_lien: doc.ID_Lien\n        });\n        await resetWidget('sw_autres_docs', true);\n        await Get_Docs_Eclates_Intervention.run();\n        await Get_Detail_Intervention.run();\n        showAlert(\n          res?.message || 'Document archivé et attribué définitivement à cette machine !',\n          'success'\n        );\n      } else {\n        // Document déjà dans la bibliothèque interne : attribution SQL instantanée\n        await Attribuer_Doc_Machine.run({\n          id_document: doc.ID_Document || '',\n          id_lien: doc.ID_Lien || '',\n          origine: doc.Origine || ''\n        });\n        await resetWidget('sw_autres_docs', true);\n        await Get_Docs_Eclates_Intervention.run();\n        await Get_Detail_Intervention.run();\n        showAlert('Document attribué définitivement à cette machine !', 'success');\n      }\n    } catch (err) {\n      showAlert(\"Erreur lors de l'attribution : \" + (err.message || err), 'error');\n    }\n  })()\n}}",
   "originalBottomRow": 29,
   "originalTopRow": 25,
   "parentColumnSpace": 11.75,
@@ -55,8 +65,9 @@
   "resetFormOnClick": false,
   "responsiveBehavior": "hug",
   "rightColumn": 55,
-  "text": "✅ Attribuer à cette machine",
+  "text": "{{ Archiver_PDF_IA.isLoading ? '⏳ Archivage Drive...' : '✅ Attribuer à cette machine' }}",
   "topRow": 25,
+  "topRowBeforeCollapse": 22,
   "type": "BUTTON_WIDGET",
   "version": 1,
   "widgetId": "66h2qvxfwe",

@@ -1,7 +1,7 @@
 {
   "animateLoading": true,
   "bottomRow": 202,
-  "bottomRowBeforeCollapse": 202,
+  "bottomRowBeforeCollapse": 199,
   "docUrl": "{{\n  Get_Docs_Eclates_Intervention.data?.find(d => d.ID_Selection === sel_doc_eclate.selectedOptionValue)?.Url_Preview || ''\n}}",
   "dynamicBindingPathList": [
     {
@@ -37,7 +37,7 @@
   "responsiveBehavior": "fill",
   "rightColumn": 64,
   "topRow": 34,
-  "topRowBeforeCollapse": 34,
+  "topRowBeforeCollapse": 31,
   "type": "DOCUMENT_VIEWER_WIDGET",
   "version": 1,
   "widgetId": "k55k87m1tx",

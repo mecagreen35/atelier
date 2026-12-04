@@ -1,0 +1,67 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 25,
+  "boxShadow": "none",
+  "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+  "buttonVariant": "SECONDARY",
+  "disabledWhenInvalid": false,
+  "dynamicBindingPathList": [
+    {
+      "key": "buttonColor"
+    },
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "text"
+    },
+    {
+      "key": "isDisabled"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "isDisabled"
+    },
+    {
+      "key": "onClick"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "isDefaultClickDisabled": true,
+  "isDisabled": "{{ !Get_Detail_Intervention.data[0]?.ID_Machine || Analyser_Machine_IA.isLoading }}",
+  "isLoading": false,
+  "isVisible": true,
+  "key": "tks09pax4r",
+  "labelStyle": "BOLD",
+  "leftColumn": 0,
+  "minWidth": 120,
+  "mobileBottomRow": 25,
+  "mobileLeftColumn": 0,
+  "mobileRightColumn": 8,
+  "mobileTopRow": 21,
+  "needsErrorInfo": false,
+  "onClick": "{{\n  (async () => {\n    const idMachine = Get_Detail_Intervention.data[0]?.ID_Machine;\n    if (!idMachine) return;\n    try {\n      showAlert(\"Analyse IA de la machine et recherche d'éclatés en cours...\", 'info');\n      const res = await Analyser_Machine_IA.run({ id_machine: idMachine });\n      await Get_Docs_Eclates_Intervention.run();\n      await Get_Detail_Intervention.run();\n\n      const total = (Number(res?.nb_base) || 0) + (Number(res?.nb_web) || 0);\n      if (total > 0) {\n        showAlert(\n          `Analyse terminée : ${total} piste(s) trouvée(s) (${res?.nb_pdf_directs || 0} PDF téléchargeable(s)).`,\n          'success'\n        );\n      } else {\n        showAlert(\n          `Analyse terminée (${res?.resume_ia || 'machine lue'}) : aucune nouvelle piste trouvée.`,\n          'warning'\n        );\n      }\n    } catch (err) {\n      showAlert(\"Erreur lors de la recherche IA : \" + (err.message || err), 'error');\n    }\n  })()\n}}",
+  "originalBottomRow": 25,
+  "originalTopRow": 21,
+  "parentColumnSpace": 11.75,
+  "parentId": "lmkgatawua",
+  "parentRowSpace": 10,
+  "placement": "CENTER",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": false,
+  "responsiveBehavior": "hug",
+  "rightColumn": 8,
+  "text": "{{ Analyser_Machine_IA.isLoading ? '⏳ Recherche IA...' : '🤖 Rechercher avec l\\'IA' }}",
+  "topRow": 21,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "0ybyz6t551",
+  "widgetName": "btn_rechercher_ia"
+}

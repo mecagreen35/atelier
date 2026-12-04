@@ -1,0 +1,3 @@
+{
+  "id_machine": {{ this.params.id_machine }}
+}
