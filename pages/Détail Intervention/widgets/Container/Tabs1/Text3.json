@@ -1,7 +1,7 @@
 {
   "animateLoading": true,
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-  "bottomRow": 30,
+  "bottomRow": 40,
   "dynamicBindingPathList": [
     {
       "key": "truncateButtonColor"
@@ -33,20 +33,20 @@
   "mobileRightColumn": 33,
   "mobileTopRow": 27,
   "needsErrorInfo": false,
-  "originalBottomRow": 30,
-  "originalTopRow": 26,
+  "originalBottomRow": 40,
+  "originalTopRow": 36,
   "overflow": "NONE",
   "parentColumnSpace": 11.75,
   "parentId": "lmkgatawua",
   "parentRowSpace": 10,
   "renderMode": "CANVAS",
   "responsiveBehavior": "fill",
-  "rightColumn": 41,
+  "rightColumn": 39,
   "shouldTruncate": false,
   "text": "{{\n  (() => {\n    const docs = Get_Docs_Eclates_Intervention.data || [];\n    const doc = docs.find(d => d.ID_Selection === sel_doc_eclate.selectedOptionValue);\n    if (docs.length === 0) return 'Aucune vue éclatée trouvée pour cette machine.';\n    if (!doc) return 'Sélectionne un document dans la liste pour le visualiser.';\n    if (doc.Categorie_Affichage === 'VALIDE') return '✅ Document attribué définitivement à cette machine.';\n    return (doc.Categorie_Affichage === 'SUGGESTION_IA'\n      ? '🤖 Suggestion IA à vérifier'\n      : '💡 Supposition basée sur un modèle proche — à vérifier avant attribution')\n      + (doc.Note_IA ? ' : ' + doc.Note_IA : '');\n  })()\n}}",
   "textAlign": "CENTER",
   "textColor": "#231F20",
-  "topRow": 26,
+  "topRow": 36,
   "truncateButtonColor": "{{appsmith.theme.colors.primaryColor}}",
   "type": "TEXT_WIDGET",
   "version": 1,
