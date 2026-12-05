@@ -11,7 +11,7 @@
           "value": "application/json"
         }
       ],
-      "body": "{\n  \"id_machine\": {{ this.params.id_machine }}\n}",
+      "body": "{\n  \"id_machine\": {{ this.params.id_machine }},\n  \"ref_moteur\": {{ this.params.ref_moteur || \"\" }}\n}",
       "bodyFormData": [],
       "encodeParamsToggle": true,
       "formData": {
