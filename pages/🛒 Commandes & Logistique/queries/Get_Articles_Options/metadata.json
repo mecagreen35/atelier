@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "SELECT \n  \"ID_Article\" AS value,\n  TRIM(COALESCE(\"Ref_Fournisseur\", '') || ' - ' || COALESCE(\"Designation\", '')) AS label,\n  \"Fournisseur_Par_Defaut\",\n  COALESCE(\"Prix_Achat\", 0) AS \"Prix_Achat\"\nFROM public.\"ARTICLES\"\nWHERE \n  (\n    {{ !sel_achat_article.filterText }} \n    OR \"Designation\" ILIKE '%' || '{{sel_achat_article.filterText}}' || '%'\n    OR \"Ref_Fournisseur\" ILIKE '%' || '{{sel_achat_article.filterText}}' || '%'\n  )\nORDER BY \n  CASE \n    WHEN \"ID_Article\" = {{ appsmith.store.nouvel_article_id || '' }} THEN 0 \n    ELSE 1 \n  END,\n  \"Designation\" ASC\nLIMIT 50;",
+      "body": "SELECT\n  \"ID_Article\" AS value,\n  TRIM(COALESCE(\"Ref_Fournisseur\", '') || ' - ' || COALESCE(\"Designation\", '')) AS label,\n  \"Fournisseur_Par_Defaut\",\n  COALESCE(\"Prix_Achat\", 0) AS \"Prix_Achat\"\nFROM public.\"ARTICLES\"\nWHERE\n  COALESCE(\"Statut_Ligne\", 'Actif') = 'Actif'\n  AND \"ID_Article\" <> 'ART-ARCHIVE'\n  AND (\n    {{ !sel_achat_article.filterText }}\n    OR \"Designation\" ILIKE '%' || '{{sel_achat_article.filterText}}' || '%'\n    OR \"Ref_Fournisseur\" ILIKE '%' || '{{sel_achat_article.filterText}}' || '%'\n  )\nORDER BY\n  CASE\n    WHEN \"ID_Article\" = {{ appsmith.store.nouvel_article_id || '' }} THEN 0\n    ELSE 1\n  END,\n  \"Designation\" ASC\nLIMIT 50;",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [
