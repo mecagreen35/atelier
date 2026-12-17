@@ -1,4 +1,33 @@
-SELECT "ID_BL", "Numero_BL", "Date_BL", "TOTAL_TTC", "Statut_Facturation", "Reste_A_Payer"
-FROM public."BONS_DE_LIVRAISON" 
-WHERE "Client" = {{ appsmith.store.detail_client_id }} 
-ORDER BY "Date_BL" DESC;
+SELECT
+  bl."ID_BL",
+  bl."Date_Facture",
+  bl."Date_BL",
+  bl."Numero_Facture_Pennylane",
+  bl."Numero_BL",
+  bl."Statut_Facturation",
+  bl."Origine",
+  i."N° OR" AS "Numero_OR",
+  NULLIF(TRIM(CONCAT_WS(' ', pm."Marque", pm."Modele")), '') AS "Machine",
+  pm."N_Serie" AS "N_Serie_Machine",
+  bl."Mode_Paiement_Synthese",
+  bl."TOTAL_HT",
+  bl."TOTAL_TTC",
+  bl."Montant_Deja_Paye",
+  bl."Reste_A_Payer",
+  bl."Lien_Facture",
+  bl."Description_Facture_Pennylane",
+  bl."ID_Intervention",
+  bl."ID_Machine"
+FROM public."BONS_DE_LIVRAISON" bl
+LEFT JOIN public."Interventions" i
+  ON i."ID_Intervention" = bl."ID_Intervention"
+LEFT JOIN public."Parc_Materiel" pm
+  ON pm."ID_Machine" = COALESCE(
+    NULLIF(TRIM(bl."ID_Machine"::text), ''),
+    NULLIF(TRIM(i."ID_Machine"::text), '')
+  )
+WHERE bl."Client" = {{ appsmith.store.detail_client_id }}
+ORDER BY
+  COALESCE(bl."Date_Facture", bl."Date_BL") DESC,
+  bl."Numero_Facture_Pennylane" DESC NULLS LAST,
+  bl."Numero_BL" DESC;
