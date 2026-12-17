@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "SELECT \"ID_BL\", \"Numero_BL\", \"Date_BL\", \"TOTAL_TTC\", \"Statut_Facturation\", \"Reste_A_Payer\"\nFROM public.\"BONS_DE_LIVRAISON\" \nWHERE \"Client\" = {{ appsmith.store.detail_client_id }} \nORDER BY \"Date_BL\" DESC;",
+      "body": "SELECT\n  bl.\"ID_BL\",\n  bl.\"Date_Facture\",\n  bl.\"Date_BL\",\n  bl.\"Numero_Facture_Pennylane\",\n  bl.\"Numero_BL\",\n  bl.\"Statut_Facturation\",\n  bl.\"Origine\",\n  i.\"N° OR\" AS \"Numero_OR\",\n  NULLIF(TRIM(CONCAT_WS(' ', pm.\"Marque\", pm.\"Modele\")), '') AS \"Machine\",\n  pm.\"N_Serie\" AS \"N_Serie_Machine\",\n  bl.\"Mode_Paiement_Synthese\",\n  bl.\"TOTAL_HT\",\n  bl.\"TOTAL_TTC\",\n  bl.\"Montant_Deja_Paye\",\n  bl.\"Reste_A_Payer\",\n  bl.\"Lien_Facture\",\n  bl.\"Description_Facture_Pennylane\",\n  bl.\"ID_Intervention\",\n  bl.\"ID_Machine\"\nFROM public.\"BONS_DE_LIVRAISON\" bl\nLEFT JOIN public.\"Interventions\" i\n  ON i.\"ID_Intervention\" = bl.\"ID_Intervention\"\nLEFT JOIN public.\"Parc_Materiel\" pm\n  ON pm.\"ID_Machine\" = COALESCE(\n    NULLIF(TRIM(bl.\"ID_Machine\"::text), ''),\n    NULLIF(TRIM(i.\"ID_Machine\"::text), '')\n  )\nWHERE bl.\"Client\" = {{ appsmith.store.detail_client_id }}\nORDER BY\n  COALESCE(bl.\"Date_Facture\", bl.\"Date_BL\") DESC,\n  bl.\"Numero_Facture_Pennylane\" DESC NULLS LAST,\n  bl.\"Numero_BL\" DESC;",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [
