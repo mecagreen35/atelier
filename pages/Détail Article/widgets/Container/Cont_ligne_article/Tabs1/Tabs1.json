@@ -5,12 +5,12 @@
   "borderColor": "#E0DEDE",
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
   "borderWidth": 1,
-  "bottomRow": 39,
+  "bottomRow": 89,
   "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
   "children": [
     {
       "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-      "bottomRow": 290,
+      "bottomRow": 790,
       "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
       "canExtend": true,
       "detachFromLayout": true,
@@ -56,7 +56,7 @@
     },
     {
       "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-      "bottomRow": 320,
+      "bottomRow": 790,
       "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
       "canExtend": true,
       "detachFromLayout": true,
@@ -99,9 +99,54 @@
       "version": 1,
       "widgetId": "hf65ugzuhm",
       "widgetName": "Canvas20"
+    },
+    {
+      "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+      "bottomRow": 790,
+      "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
+      "canExtend": false,
+      "containerStyle": "none",
+      "detachFromLayout": true,
+      "dynamicBindingPathList": [
+        {
+          "key": "borderRadius"
+        },
+        {
+          "key": "boxShadow"
+        }
+      ],
+      "dynamicHeight": "AUTO_HEIGHT",
+      "dynamicTriggerPathList": [],
+      "flexLayers": [],
+      "isLoading": false,
+      "isVisible": true,
+      "key": "vfe6sadpv7",
+      "leftColumn": 0,
+      "maxDynamicHeight": 9000,
+      "minDynamicHeight": 4,
+      "minHeight": 330,
+      "minWidth": 450,
+      "mobileBottomRow": 331,
+      "mobileLeftColumn": 0,
+      "mobileRightColumn": 1916,
+      "mobileTopRow": 1,
+      "needsErrorInfo": false,
+      "parentColumnSpace": 1,
+      "parentId": "1z8gu7dfcd",
+      "parentRowSpace": 1,
+      "renderMode": "CANVAS",
+      "responsiveBehavior": "fill",
+      "rightColumn": 1916,
+      "tabId": "tab7umdyjggtp",
+      "tabName": "Historique Ventes",
+      "topRow": 1,
+      "type": "CANVAS_WIDGET",
+      "version": 1,
+      "widgetId": "w1y3pry50n",
+      "widgetName": "Canvas24"
     }
   ],
-  "defaultTab": "Tab 1",
+  "defaultTab": "Historique Ventes",
   "dynamicBindingPathList": [
     {
       "key": "accentColor"
@@ -129,7 +174,7 @@
   "mobileRightColumn": 19,
   "mobileTopRow": 11,
   "needsErrorInfo": false,
-  "originalBottomRow": 39,
+  "originalBottomRow": 89,
   "originalTopRow": 6,
   "parentColumnSpace": 29.9375,
   "parentId": "08pehl0zmk",
@@ -155,6 +200,13 @@
       "label": "Composition Forfait",
       "positioning": "vertical",
       "widgetId": "hf65ugzuhm"
+    },
+    "tab7umdyjggtp": {
+      "id": "tab7umdyjggtp",
+      "index": 2,
+      "isVisible": true,
+      "label": "Historique Ventes",
+      "widgetId": "w1y3pry50n"
     }
   },
   "topRow": 6,

@@ -1,0 +1,21 @@
+SELECT
+  EXTRACT(YEAR FROM COALESCE(bl."Date_Facture", bl."Date_BL"))::int AS "Annee",
+  COUNT(DISTINCT bl."ID_BL") AS "Nb_Ventes",
+  ROUND(SUM(COALESCE(lbl."Quantite", 0)::numeric), 2) AS "Qte_Vendue",
+  ROUND(SUM(
+    (COALESCE(lbl."Quantite", 0)::numeric * COALESCE(lbl."Prix_HT"::numeric, 0)) -
+    CASE
+      WHEN lbl."Type_Remise" = '%' THEN (COALESCE(lbl."Quantite", 0)::numeric * COALESCE(lbl."Prix_HT"::numeric, 0)) * (COALESCE(lbl."Valeur_Remise", 0)::numeric / 100.0)
+      WHEN lbl."Type_Remise" = '€' THEN COALESCE(lbl."Valeur_Remise", 0)::numeric
+      ELSE 0
+    END
+  ), 2) AS "CA_Net_HT",
+  MAX(COALESCE(bl."Date_Facture", bl."Date_BL")) AS "Derniere_Vente"
+FROM public."Ligne_BL" lbl
+INNER JOIN public."BONS_DE_LIVRAISON" bl ON bl."ID_BL" = lbl."ID_BL"
+WHERE lbl."ID_Article" = {{ appsmith.URL.queryParams.id || Get_Detail_Article.data[0]?.ID_Article || '' }}
+  AND COALESCE(bl."Date_Facture", bl."Date_BL") IS NOT NULL
+  AND UPPER(TRIM(COALESCE(bl."Statut_Facturation", ''))) NOT IN ('ANNULÉ', 'ANNULE', 'BROUILLON')
+  AND UPPER(TRIM(COALESCE(bl."Origine", ''))) <> 'INTERNE'
+GROUP BY 1
+ORDER BY "Annee" DESC;
