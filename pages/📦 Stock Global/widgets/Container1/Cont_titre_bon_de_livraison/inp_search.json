@@ -5,17 +5,35 @@
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
   "bottomRow": 4,
   "boxShadow": "none",
-  "defaultText": "",
+  "defaultText": "{{ appsmith.store.recherche_stock || '' }}",
   "dynamicBindingPathList": [
     {
       "key": "accentColor"
     },
     {
       "key": "borderRadius"
+    },
+    {
+      "key": "defaultText"
     }
   ],
   "dynamicHeight": "FIXED",
-  "dynamicTriggerPathList": [],
+  "dynamicPropertyPathList": [
+    {
+      "key": "onBlur"
+    },
+    {
+      "key": "onSubmit"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onBlur"
+    },
+    {
+      "key": "onSubmit"
+    }
+  ],
   "iconAlign": "left",
   "iconName": "search",
   "inputType": "TEXT",
@@ -39,13 +57,15 @@
   "mobileRightColumn": 46,
   "mobileTopRow": 0,
   "needsErrorInfo": false,
+  "onBlur": "{{ storeValue('recherche_stock', inp_search.text || '', false) }}",
+  "onSubmit": "{{ storeValue('recherche_stock', inp_search.text || '', false) }}",
   "onTextChanged": "",
   "parentColumnSpace": 12.0625,
   "parentId": "wib8hhwqbf",
   "parentRowSpace": 10,
   "placeholderText": "Rechercher désignation, référence, code-barres...",
   "renderMode": "CANVAS",
-  "resetOnSubmit": true,
+  "resetOnSubmit": false,
   "responsiveBehavior": "fill",
   "rightColumn": 49,
   "showStepArrows": false,

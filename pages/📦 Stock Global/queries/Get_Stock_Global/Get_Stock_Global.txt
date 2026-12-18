@@ -49,11 +49,4 @@ WHERE
       )
     )
   )
-  AND (
-    {{ !(inp_search.text || '').trim() }}
-    OR a."Designation" ILIKE {{ '%' + (inp_search.text || '').trim() + '%' }}
-    OR a."Ref_Fournisseur" ILIKE {{ '%' + (inp_search.text || '').trim() + '%' }}
-    OR a."Code_Barre" ILIKE {{ '%' + (inp_search.text || '').trim() + '%' }}
-    OR COALESCE(a."Anciennes_References", '') ILIKE {{ '%' + (inp_search.text || '').trim() + '%' }}
-  )
 ORDER BY a."Designation" ASC;

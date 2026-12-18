@@ -162,9 +162,6 @@
       "key": "primaryColumns.EditActions1.isDiscardDisabled"
     },
     {
-      "key": "tableData"
-    },
-    {
       "key": "primaryColumns.customColumn2.boxShadow"
     },
     {
@@ -205,6 +202,9 @@
     },
     {
       "key": "primaryColumns.Marque.computedValue"
+    },
+    {
+      "key": "tableData"
     }
   ],
   "dynamicHeight": "FIXED",
@@ -320,7 +320,7 @@
   "mobileTopRow": 12,
   "multiRowSelection": false,
   "needsErrorInfo": false,
-  "onRowSelected": "{{\n  (async () => {\n    // 1. On enregistre le nom exact de la page\n    await storeValue('page_precedente', '📦 Stock Global');\n    \n    // 2. On redirige vers la fiche article\n    await navigateTo('Détail Article', { id: Table_stock.selectedRow.ID_Article });\n  })()\n}}",
+  "onRowSelected": "{{\n  (async () => {\n    const id = Table_stock.selectedRow?.ID_Article;\n    if (!id) return;\n\n    // 1. On sauvegarde la recherche actuelle (vide ou non) pour la session\n    await storeValue('recherche_stock', inp_search.text || '', false);\n\n    // 2. On enregistre le nom exact de la page\n    await storeValue('page_precedente', '📦 Stock Global');\n\n    // 3. On redirige vers la fiche article\n    await navigateTo('Détail Article', { id: id });\n  })()\n}}",
   "parentColumnSpace": 12.375,
   "parentId": "xcyeerycuy",
   "parentRowSpace": 10,
@@ -1185,7 +1185,7 @@
   "searchKey": "",
   "serverSidePaginationEnabled": true,
   "showInlineEditingOptionDropdown": true,
-  "tableData": "{{\n  (() => {\n    // 1. Récupère les données fraîchement chargées ou le cache en mémoire si en cours de chargement\n    const rawData = (Get_Stock_Global.data && Get_Stock_Global.data.length > 0) \n      ? Get_Stock_Global.data \n      : (appsmith.store.cache_stock_global || []);\n\n    const search = (inp_search.text || '').trim().toLowerCase().replace(/\\s+/g, '');\n\n    // Si pas de recherche, on affiche tout le catalogue\n    if (!search) return rawData;\n\n    // 2. Filtrage instantané sur désignation, référence, code-barres et ID\n    return rawData.filter(row => {\n      const des = (row.Designation || '').toLowerCase();\n      const ref = (row.Reference || '').toLowerCase();\n      const cb = (row.Code_Barre || '').toLowerCase().replace(/\\s+/g, '');\n      const id = String(row.ID_Article || '').toLowerCase();\n\n      return des.includes(search) || ref.includes(search) || cb.includes(search) || id.includes(search);\n    });\n  })()\n}}",
+  "tableData": "{{\n  (() => {\n    // 1. Utilise les données chargées (même si vides, ex. filtre Archives sans résultat)\n    //    et ne bascule sur le cache qu'avant le chargement ou pendant un rechargement vide\n    const hasLoaded = Array.isArray(Get_Stock_Global.data);\n    const rawData =\n      hasLoaded && (!Get_Stock_Global.isLoading || Get_Stock_Global.data.length > 0)\n        ? Get_Stock_Global.data\n        : (appsmith.store.cache_stock_global || []);\n\n    const search = (inp_search.text || '').trim().toLowerCase();\n    const searchNoSpace = search.replace(/\\s+/g, '');\n\n    // Si pas de recherche, on affiche tout le catalogue\n    if (!search) return rawData;\n\n    // 2. Filtrage instantané sur désignation, référence, anciennes références, code-barres et ID\n    return rawData.filter(row => {\n      const des = String(row.Designation || '').toLowerCase();\n      const ref = String(row.Reference || '').toLowerCase();\n      const oldRef = String(row.Anciennes_References || '').toLowerCase();\n      const cb = String(row.Code_Barre || '').toLowerCase().replace(/\\s+/g, '');\n      const id = String(row.ID_Article || '').toLowerCase();\n\n      return (\n        des.includes(search) ||\n        ref.includes(search) ||\n        ref.replace(/\\s+/g, '').includes(searchNoSpace) ||\n        oldRef.includes(search) ||\n        oldRef.replace(/\\s+/g, '').includes(searchNoSpace) ||\n        cb.includes(searchNoSpace) ||\n        id.includes(search)\n      );\n    });\n  })()\n}}",
   "textSize": "0.875rem",
   "topRow": 11,
   "totalRecordsCount": "1000",

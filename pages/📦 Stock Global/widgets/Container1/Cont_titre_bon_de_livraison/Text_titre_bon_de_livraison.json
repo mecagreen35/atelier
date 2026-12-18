@@ -41,7 +41,7 @@
   "responsiveBehavior": "fill",
   "rightColumn": 24,
   "shouldTruncate": false,
-  "text": "📦 STOCK GLOBAL ({{ Get_Stock_Global.data.length || 0 }})",
+  "text": "{{ \"📦 STOCK GLOBAL (\" + (Table_stock.tableData || []).length + \")\" }}",
   "textAlign": "LEFT",
   "textColor": "#231F20",
   "topRow": 0,
