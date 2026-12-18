@@ -1,0 +1,35 @@
+SELECT
+  bl."ID_BL",
+  COALESCE(bl."Date_Facture", bl."Date_BL") AS "Date_Vente",
+  EXTRACT(YEAR FROM COALESCE(bl."Date_Facture", bl."Date_BL"))::int AS "Annee",
+  COALESCE(bl."Numero_Facture_Pennylane", bl."Numero_BL") AS "Numero_Doc",
+  COALESCE(
+    NULLIF(TRIM(c."Societe"), ''),
+    NULLIF(TRIM(COALESCE(c."Nom", '') || ' ' || COALESCE(c."Prénom", '')), ''),
+    'Client non renseigné'
+  ) AS "Client",
+  COALESCE(lbl."Quantite", 0)::numeric AS "Quantite",
+  ROUND(COALESCE(lbl."Prix_HT"::numeric, 0), 2) AS "Prix_Unit_HT",
+  ROUND(
+    (COALESCE(lbl."Quantite", 0)::numeric * COALESCE(lbl."Prix_HT"::numeric, 0)) -
+    CASE
+      WHEN lbl."Type_Remise" = '%' THEN (COALESCE(lbl."Quantite", 0)::numeric * COALESCE(lbl."Prix_HT"::numeric, 0)) * (COALESCE(lbl."Valeur_Remise", 0)::numeric / 100.0)
+      WHEN lbl."Type_Remise" = '€' THEN COALESCE(lbl."Valeur_Remise", 0)::numeric
+      ELSE 0
+    END,
+    2
+  ) AS "Total_Net_HT",
+  COALESCE(bl."Origine", 'Vente') AS "Origine",
+  COALESCE(lbl."Prise_En_Charge", 'CLIENT') AS "Prise_En_Charge"
+FROM public."Ligne_BL" lbl
+INNER JOIN public."BONS_DE_LIVRAISON" bl ON bl."ID_BL" = lbl."ID_BL"
+LEFT JOIN public."Clients" c ON c."ID_Client" = bl."Client"
+WHERE lbl."ID_Article" = {{ appsmith.URL.queryParams.id || Get_Detail_Article.data[0]?.ID_Article || '' }}
+  AND COALESCE(bl."Date_Facture", bl."Date_BL") IS NOT NULL
+  AND UPPER(TRIM(COALESCE(bl."Statut_Facturation", ''))) NOT IN ('ANNULÉ', 'ANNULE', 'BROUILLON')
+  AND UPPER(TRIM(COALESCE(bl."Origine", ''))) <> 'INTERNE'
+  AND (
+    {{ !Table_Ventes_Par_Annee.selectedRow?.Annee }}
+    OR EXTRACT(YEAR FROM COALESCE(bl."Date_Facture", bl."Date_BL"))::int = {{ Number(Table_Ventes_Par_Annee.selectedRow?.Annee || 0) }}
+  )
+ORDER BY "Date_Vente" DESC, bl."ID_BL" DESC;

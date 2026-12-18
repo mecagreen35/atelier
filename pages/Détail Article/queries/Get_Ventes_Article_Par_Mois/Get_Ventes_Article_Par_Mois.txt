@@ -1,0 +1,38 @@
+WITH mois AS (
+  SELECT
+    m AS num_mois,
+    (ARRAY['Jan','Fév','Mar','Avr','Mai','Juin','Juil','Août','Sep','Oct','Nov','Déc'])[m] AS nom_mois
+  FROM generate_series(1, 12) AS m
+),
+ventes AS (
+  SELECT
+    EXTRACT(MONTH FROM COALESCE(bl."Date_Facture", bl."Date_BL"))::int AS num_mois,
+    SUM(COALESCE(lbl."Quantite", 0)::numeric) AS qte_vendue,
+    SUM(
+      (COALESCE(lbl."Quantite", 0)::numeric * COALESCE(lbl."Prix_HT"::numeric, 0)) -
+      CASE
+        WHEN lbl."Type_Remise" = '%' THEN (COALESCE(lbl."Quantite", 0)::numeric * COALESCE(lbl."Prix_HT"::numeric, 0)) * (COALESCE(lbl."Valeur_Remise", 0)::numeric / 100.0)
+        WHEN lbl."Type_Remise" = '€' THEN COALESCE(lbl."Valeur_Remise", 0)::numeric
+        ELSE 0
+      END
+    ) AS ca_net_ht
+  FROM public."Ligne_BL" lbl
+  INNER JOIN public."BONS_DE_LIVRAISON" bl ON bl."ID_BL" = lbl."ID_BL"
+  WHERE lbl."ID_Article" = {{ appsmith.URL.queryParams.id || Get_Detail_Article.data[0]?.ID_Article || '' }}
+    AND COALESCE(bl."Date_Facture", bl."Date_BL") IS NOT NULL
+    AND UPPER(TRIM(COALESCE(bl."Statut_Facturation", ''))) NOT IN ('ANNULÉ', 'ANNULE', 'BROUILLON')
+    AND UPPER(TRIM(COALESCE(bl."Origine", ''))) <> 'INTERNE'
+    AND (
+      {{ !Table_Ventes_Par_Annee.selectedRow?.Annee }}
+      OR EXTRACT(YEAR FROM COALESCE(bl."Date_Facture", bl."Date_BL"))::int = {{ Number(Table_Ventes_Par_Annee.selectedRow?.Annee || 0) }}
+    )
+  GROUP BY 1
+)
+SELECT
+  m.num_mois AS "Num_Mois",
+  m.nom_mois AS "Mois",
+  ROUND(COALESCE(v.qte_vendue, 0), 2) AS "Qte_Vendue",
+  ROUND(COALESCE(v.ca_net_ht, 0), 2) AS "CA_Net_HT"
+FROM mois m
+LEFT JOIN ventes v ON v.num_mois = m.num_mois
+ORDER BY m.num_mois ASC;
