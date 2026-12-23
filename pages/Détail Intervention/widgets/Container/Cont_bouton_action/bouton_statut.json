@@ -167,7 +167,7 @@
   ],
   "groupButtons": {
     "groupButton1": {
-      "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+      "buttonColor": "{{'#2563EB'}}",
       "buttonType": "SIMPLE",
       "disabledWhenInvalid": false,
       "id": "groupButton1",
@@ -181,7 +181,7 @@
       "widgetId": ""
     },
     "groupButton2": {
-      "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+      "buttonColor": "{{'#D97706'}}",
       "buttonType": "SIMPLE",
       "disabledWhenInvalid": false,
       "id": "groupButton2",
@@ -195,7 +195,7 @@
       "widgetId": ""
     },
     "groupButton3": {
-      "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+      "buttonColor": "{{'#0284C7'}}",
       "buttonType": "SIMPLE",
       "disabledWhenInvalid": false,
       "id": "groupButton3",
@@ -247,7 +247,7 @@
       "widgetId": ""
     },
     "groupButton3xf85srv7k": {
-      "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+      "buttonColor": "{{'#0891B2'}}",
       "buttonType": "SIMPLE",
       "id": "groupButton3xf85srv7k",
       "index": 8,
@@ -263,7 +263,7 @@
       "widgetId": "1l9sgeulwj"
     },
     "groupButton4lfnzzdbwe": {
-      "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+      "buttonColor": "{{'#9333EA'}}",
       "buttonType": "SIMPLE",
       "id": "groupButton4lfnzzdbwe",
       "index": 7,
@@ -279,7 +279,7 @@
       "widgetId": "g3o7fs8mui"
     },
     "groupButton8db3y5ugqt": {
-      "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+      "buttonColor": "{{'#9333EA'}}",
       "buttonType": "SIMPLE",
       "id": "groupButton8db3y5ugqt",
       "index": 4,
@@ -295,7 +295,7 @@
       "widgetId": "szj65jg10g"
     },
     "groupButton9je2rk6gd6": {
-      "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+      "buttonColor": "{{'#16A34A'}}",
       "buttonType": "SIMPLE",
       "id": "groupButton9je2rk6gd6",
       "index": 3,
@@ -311,7 +311,7 @@
       "widgetId": "hoba1ntm49"
     },
     "groupButtond4rvpuefzi": {
-      "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+      "buttonColor": "{{'#EA580C'}}",
       "buttonType": "SIMPLE",
       "id": "groupButtond4rvpuefzi",
       "index": 6,
@@ -327,7 +327,7 @@
       "widgetId": "ofg00ypr7b"
     },
     "groupButtonjv0k3mmoyy": {
-      "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+      "buttonColor": "{{'#7C3AED'}}",
       "buttonType": "SIMPLE",
       "id": "groupButtonjv0k3mmoyy",
       "index": 9,
@@ -343,7 +343,7 @@
       "widgetId": "ehqda49t6h"
     },
     "groupButtonkvbgqj89yu": {
-      "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+      "buttonColor": "{{'#DC2626'}}",
       "buttonType": "SIMPLE",
       "id": "groupButtonkvbgqj89yu",
       "index": 5,
