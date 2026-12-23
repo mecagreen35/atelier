@@ -1,7 +1,7 @@
 {
   "animateLoading": false,
-  "borderColor": "#231f20",
-  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "borderColor": "{{\n  (() => {\n    const statut = (Get_Detail_Intervention.data[0]?.Statut || \"\").toUpperCase().trim();\n    switch (statut) {\n      case 'PIECE A COMMANDER':\n      case 'PIÈCE À COMMANDER': return '#dc2626'; // Rouge\n      case 'PIECE EN COMMANDE':\n      case 'PIÈCE EN COMMANDE': return '#16a34a'; // Vert\n      case 'DEVIS': return '#9333ea'; // Violet\n      case 'A REMONTER':\n      case 'À REMONTER': return '#ea580c'; // Orange / Rouge\n      case 'À DIAGNOSTIQUER': return '#2563eb'; // Bleu\n      case 'PRÊT': return '#15803d'; // Vert foncé\n      default: return '#0f172a'; // Couleur texte sombre par défaut\n    }\n  })()\n}}",
+  "borderRadius": "{{'9999px'}}",
   "bottomRow": 14,
   "dynamicBindingPathList": [
     {
@@ -18,12 +18,24 @@
     },
     {
       "key": "text"
+    },
+    {
+      "key": "backgroundColor"
+    },
+    {
+      "key": "borderColor"
     }
   ],
   "dynamicHeight": "AUTO_HEIGHT",
   "dynamicPropertyPathList": [
     {
       "key": "textColor"
+    },
+    {
+      "key": "backgroundColor"
+    },
+    {
+      "key": "borderColor"
     }
   ],
   "dynamicTriggerPathList": [],
@@ -60,5 +72,6 @@
   "type": "TEXT_WIDGET",
   "version": 1,
   "widgetId": "kg5izgmt7u",
-  "widgetName": "Text_montant_reste_a_payer"
+  "widgetName": "Text_montant_reste_a_payer",
+  "backgroundColor": "{{ ({\"PIECE A COMMANDER\":\"#fee2e2\",\"PIÈCE À COMMANDER\":\"#fee2e2\",\"PIECE EN COMMANDE\":\"#dcfce7\",\"PIÈCE EN COMMANDE\":\"#dcfce7\",\"PRÊT\":\"#dcfce7\",\"DEVIS\":\"#f3e8ff\",\"A REMONTER\":\"#ffedd5\",\"À REMONTER\":\"#ffedd5\",\"À DIAGNOSTIQUER\":\"#dbeafe\",\"EN COURS\":\"#cffafe\",\"HIVERNAGE\":\"#cffafe\",\"EN TEST\":\"#fef3c7\",\"ATTENTE CLIENT\":\"#fef3c7\",\"À VÉRIFIER\":\"#e0e7ff\",\"TAST\":\"#f1f5f9\"}[(Get_Detail_Intervention.data[0]?.Statut || \"\").toUpperCase().trim()] || \"#f1f5f9\") }}"
 }

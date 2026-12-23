@@ -1,11 +1,11 @@
 {
   "animateLoading": false,
   "backgroundColor": "#ffffff",
-  "borderColor": "#e0dede",
-  "borderRadius": "1.5rem",
+  "borderColor": "#E2E8F0",
+  "borderRadius": "1rem",
   "borderWidth": "1",
   "bottomRow": 73,
-  "boxShadow": "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)",
+  "boxShadow": "0 2px 8px rgba(15, 23, 42, 0.06)",
   "children": [
     {
       "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",

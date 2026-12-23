@@ -302,7 +302,7 @@
   "mobileTopRow": 12,
   "multiRowSelection": false,
   "needsErrorInfo": false,
-  "onRowSelected": "{{\n  (function() {\n    const row = Table_interventions.selectedRow;\n    \n    if (!row || row.isHeader === true) {\n      return;\n    }\n    \n    return storeValue('tab_atelier_actif', '🛠️ Atelier Global')\n      .then(() => storeValue('page_precedente', '🛠️ Atelier'))\n      .then(() => navigateTo('Détail Intervention', { id: row.ID_Intervention }));\n  })()\n}}",
+  "onRowSelected": "{{\n  (async function() {\n    const row = Table_interventions.selectedRow;\n    if (!row || row.isHeader === true) return;\n\n    if (row.ID_Intervention == null || row.ID_Intervention === '') {\n      showAlert(\"Impossible d'ouvrir le détail : ID d'intervention manquant.\", \"warning\");\n      return;\n    }\n\n    await storeValue('tab_atelier_actif', '🛠️ Atelier Global');\n    await storeValue('page_precedente', '🛠️ Atelier');\n    await storeValue('current_intervention_id', row.ID_Intervention);\n    return navigateTo('Détail Intervention', { id: row.ID_Intervention });\n  })()\n}}",
   "originalBottomRow": 596,
   "originalTopRow": 217,
   "parentColumnSpace": 12.375,
