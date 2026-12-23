@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "SELECT *\nFROM public.\"v_lignes_interventions_detail\"\nWHERE \"ID_Intervention\" = {{ appsmith.URL.queryParams.id }}\nORDER BY \"Ordre_Affichage\" ASC NULLS LAST;",
+      "body": "SELECT *\nFROM public.\"v_lignes_interventions_detail\"\nWHERE \"ID_Intervention\" = {{ appsmith.URL.queryParams.id || appsmith.store.current_intervention_id }}\nORDER BY \"Ordre_Affichage\" ASC NULLS LAST;",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [
