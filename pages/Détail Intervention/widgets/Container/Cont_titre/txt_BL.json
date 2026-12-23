@@ -42,7 +42,7 @@
   "responsiveBehavior": "fill",
   "rightColumn": 54,
   "shouldTruncate": false,
-  "text": "Intervention {{ Get_Detail_Intervention.data[0][\"N° OR\"] || Get_Detail_Intervention.data[0].ID_Intervention }}",
+  "text": "Intervention {{ Get_Detail_Intervention.data?.[0]?.[\"N° OR\"] || Get_Detail_Intervention.data?.[0]?.ID_Intervention || \"\" }}",
   "textAlign": "CENTER",
   "textColor": "#231F20",
   "topRow": 0,

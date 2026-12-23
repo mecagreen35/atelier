@@ -43,7 +43,7 @@
   "responsiveBehavior": "fill",
   "rightColumn": 18,
   "shouldTruncate": false,
-  "text": "Date : {{ moment(Get_Detail_Intervention.data[0].Date_Entree).format('DD/MM/YYYY') }}",
+  "text": "Date : {{ Get_Detail_Intervention.data?.[0]?.Date_Entree ? moment(Get_Detail_Intervention.data[0].Date_Entree).format('DD/MM/YYYY') : '' }}",
   "textAlign": "LEFT",
   "textColor": "#231F20",
   "topRow": 1,

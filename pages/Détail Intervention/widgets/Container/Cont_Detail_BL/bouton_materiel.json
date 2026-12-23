@@ -43,7 +43,7 @@
   "mobileRightColumn": 18,
   "mobileTopRow": 10,
   "needsErrorInfo": false,
-  "onClick": "{{\n  (async function() {\n    const data = Get_Detail_Intervention.data[0];\n    const machineId = data?.ID_Machine;\n\n    if (!machineId) {\n      showAlert(\"Aucune machine rattachée à cette intervention.\", \"warning\");\n      return;\n    }\n\n    // 1. Mémorisation de l'ID machine et de l'historique de retour\n    await storeValue('detail_machine_id', machineId);\n    await storeValue('page_precedente', 'Détail Intervention');\n    await storeValue('id_precedent', appsmith.URL.queryParams.id);\n\n    // 2. Navigation vers la fiche Détail Matériel\n    await navigateTo('Détail Matériel', { id: machineId });\n  })()\n}}",
+  "onClick": "{{\n  (async function() {\n    const data = Get_Detail_Intervention.data?.[0];\n    const machineId = data?.ID_Machine;\n\n    if (!machineId) {\n      showAlert(\"Aucune machine rattachée à cette intervention.\", \"warning\");\n      return;\n    }\n\n    // 1. Mémorisation de l'ID machine et de l'historique de retour\n    await storeValue('detail_machine_id', machineId);\n    await storeValue('page_precedente', 'Détail Intervention');\n    await storeValue('id_precedent', appsmith.URL.queryParams.id);\n\n    // 2. Navigation vers la fiche Détail Matériel\n    await navigateTo('Détail Matériel', { id: machineId });\n  })()\n}}",
   "originalBottomRow": 19,
   "originalTopRow": 10,
   "parentColumnSpace": 11.121875,

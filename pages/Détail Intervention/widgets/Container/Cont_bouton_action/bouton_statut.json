@@ -187,7 +187,7 @@
       "id": "groupButton2",
       "index": 2,
       "isDisabled": false,
-      "isVisible": "{{ Get_Detail_Intervention.data[0].Statut === 'En cours' }}",
+      "isVisible": "{{ Get_Detail_Intervention.data?.[0]?.Statut === 'En cours' }}",
       "label": "🧪 En Test",
       "menuItems": {},
       "onClick": "{{\n  Update_Statut.run({ nouveau_statut: 'EN TEST' })\n    .then(() => {\n      Get_Detail_Intervention.run();\n      showAlert('Statut mis à jour', 'success');\n    })\n    .catch(() => showAlert('Erreur lors de la mise à jour', 'error'));\n}}",
@@ -201,7 +201,7 @@
       "id": "groupButton3",
       "index": 1,
       "isDisabled": false,
-      "isVisible": "{{ ['À Diagnostiquer', 'A REMONTER', 'Attente client', 'EN TEST'].includes(Get_Detail_Intervention.data[0].Statut) }}",
+      "isVisible": "{{ ['À Diagnostiquer', 'A REMONTER', 'Attente client', 'EN TEST'].includes(Get_Detail_Intervention.data?.[0]?.Statut) }}",
       "label": "🛠️ En cours",
       "menuItems": {
         "menuItem1": {
@@ -285,7 +285,7 @@
       "index": 4,
       "isDisabled": false,
       "isSeparator": false,
-      "isVisible": "{{ ['En cours'].includes(Get_Detail_Intervention.data[0].Statut) }}",
+      "isVisible": "{{ ['En cours'].includes(Get_Detail_Intervention.data?.[0]?.Statut) }}",
       "itemType": "BUTTON",
       "label": "📜 Devis",
       "menuItems": {},
@@ -337,7 +337,7 @@
       "itemType": "BUTTON",
       "label": "📄 Voir le Devis",
       "menuItems": {},
-      "onClick": "{{ navigateTo('Détail Devis', { id: Get_Detail_Intervention.data[0].ID_Devis_Lie }) }}",
+      "onClick": "{{ Get_Detail_Intervention.data?.[0]?.ID_Devis_Lie ? navigateTo('Détail Devis', { id: Get_Detail_Intervention.data[0].ID_Devis_Lie }) : null }}",
       "placement": "CENTER",
       "variant": "filled",
       "widgetId": "ehqda49t6h"

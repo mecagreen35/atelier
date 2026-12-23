@@ -48,7 +48,7 @@
   "responsiveBehavior": "fill",
   "rightColumn": 57,
   "shouldTruncate": false,
-  "text": "Symptôme : {{ Get_Detail_Intervention.data[0].Symptome || \"Non renseigné\" }}",
+  "text": "Symptôme : {{ Get_Detail_Intervention.data?.[0]?.Symptome || \"Non renseigné\" }}",
   "textAlign": "LEFT",
   "textColor": "#231F20",
   "topRow": 18,

@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "SELECT \"ID_DEVIS\"\nFROM public.\"DEVIS\"\nWHERE \"ID_INTERVENTION\" = {{ appsmith.URL.queryParams.id }}\n  AND \"STATUT\" NOT IN ('Archivé', 'Refusé')\nLIMIT 1;",
+      "body": "SELECT \"ID_DEVIS\"\nFROM public.\"DEVIS\"\nWHERE \"ID_INTERVENTION\" = {{ appsmith.URL.queryParams.id || appsmith.store.current_intervention_id }}\n  AND \"STATUT\" NOT IN ('Archivé', 'Refusé')\nLIMIT 1;",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [
@@ -29,7 +29,7 @@
     ],
     "name": "Get_Devis_Intervention",
     "pageId": "Détail Intervention",
-    "runBehaviour": "MANUAL",
+    "runBehaviour": "ON_PAGE_LOAD",
     "userSetOnLoad": true
   }
 }

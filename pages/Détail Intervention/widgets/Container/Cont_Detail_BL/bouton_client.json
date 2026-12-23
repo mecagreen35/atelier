@@ -37,7 +37,7 @@
   "mobileRightColumn": 18,
   "mobileTopRow": 10,
   "needsErrorInfo": false,
-  "onClick": "{{\n  (async function() {\n    const data = Get_Detail_Intervention.data[0];\n    const clientId = data?.ID_Client;\n\n    await storeValue('detail_client_id', clientId);\n    await storeValue('page_precedente', 'Détail Intervention');\n    await storeValue('id_precedent', appsmith.URL.queryParams.id);\n\n    await navigateTo('Détail Client');\n  })()\n}}",
+  "onClick": "{{\n  (async function() {\n    const data = Get_Detail_Intervention.data?.[0];\n    const clientId = data?.ID_Client;\n\n    await storeValue('detail_client_id', clientId);\n    await storeValue('page_precedente', 'Détail Intervention');\n    await storeValue('id_precedent', appsmith.URL.queryParams.id);\n\n    await navigateTo('Détail Client');\n  })()\n}}",
   "originalBottomRow": 19,
   "originalTopRow": 10,
   "parentColumnSpace": 11.121875,

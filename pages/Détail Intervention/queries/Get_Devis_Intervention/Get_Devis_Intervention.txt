@@ -1,5 +1,5 @@
 SELECT "ID_DEVIS"
 FROM public."DEVIS"
-WHERE "ID_INTERVENTION" = {{ appsmith.URL.queryParams.id }}
+WHERE "ID_INTERVENTION" = {{ appsmith.URL.queryParams.id || appsmith.store.current_intervention_id }}
   AND "STATUT" NOT IN ('Archivé', 'Refusé')
 LIMIT 1;

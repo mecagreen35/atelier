@@ -29,7 +29,7 @@
     ],
     "name": "Get_Lignes_Intervention",
     "pageId": "Détail Intervention",
-    "runBehaviour": "AUTOMATIC",
-    "userSetOnLoad": false
+    "runBehaviour": "ON_PAGE_LOAD",
+    "userSetOnLoad": true
   }
 }

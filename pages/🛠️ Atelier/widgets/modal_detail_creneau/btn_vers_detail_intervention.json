@@ -46,7 +46,7 @@
   "mobileRightColumn": 58,
   "mobileTopRow": 1,
   "needsErrorInfo": false,
-  "onClick": "{{\n  (async function() {\n    await storeValue('tab_atelier_actif', '📅 Planning');\n    await storeValue('page_precedente', '🛠️ Atelier');\n    await navigateTo('Détail Intervention', { id: Get_Creneau_Detail.data[0].ID_Intervention });\n  })()\n}}",
+  "onClick": "{{\n  (async function() {\n    const idIntervention = Get_Creneau_Detail.data?.[0]?.ID_Intervention;\n    if (!idIntervention) return;\n    await storeValue('tab_atelier_actif', '📅 Planning');\n    await storeValue('page_precedente', '🛠️ Atelier');\n    await storeValue('current_intervention_id', idIntervention);\n    await navigateTo('Détail Intervention', { id: idIntervention });\n  })()\n}}",
   "originalBottomRow": 5,
   "originalTopRow": 1,
   "parentColumnSpace": 10.28125,

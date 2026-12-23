@@ -4,7 +4,7 @@
   "animateLoading": false,
   "bottomRow": 32,
   "boxShadow": "none",
-  "defaultOptionValue": "{{ Get_Detail_Intervention.data[0].Categorie_Materiel }}",
+  "defaultOptionValue": "{{ Get_Detail_Intervention.data?.[0]?.Categorie_Materiel || '' }}",
   "dynamicBindingPathList": [
     {
       "key": "accentColor"
