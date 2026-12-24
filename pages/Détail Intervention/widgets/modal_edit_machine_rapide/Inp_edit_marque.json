@@ -6,7 +6,7 @@
   "bottomRow": 10,
   "bottomRowBeforeCollapse": 19,
   "boxShadow": "none",
-  "defaultText": "{{ Get_Materiel_Infos.data[0]?.Marque || \"\" }}",
+  "defaultText": "{{ Get_Machine_Rapide.data?.[0]?.Marque || \"\" }}",
   "dynamicBindingPathList": [
     {
       "key": "accentColor"

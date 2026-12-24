@@ -6,7 +6,7 @@
   "bottomRow": 17,
   "bottomRowBeforeCollapse": 27,
   "boxShadow": "none",
-  "defaultText": "{{ Get_Materiel_Infos.data[0]?.Modele || \"\" }}",
+  "defaultText": "{{ Get_Machine_Rapide.data?.[0]?.Modele || \"\" }}",
   "dynamicBindingPathList": [
     {
       "key": "accentColor"

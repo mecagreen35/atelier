@@ -6,7 +6,7 @@
   "bottomRow": 24,
   "bottomRowBeforeCollapse": 37,
   "boxShadow": "none",
-  "defaultText": "{{ Get_Materiel_Infos.data[0]?.N_Serie || \"\" }}",
+  "defaultText": "{{ Get_Machine_Rapide.data?.[0]?.N_Serie || \"\" }}",
   "dynamicBindingPathList": [
     {
       "key": "accentColor"

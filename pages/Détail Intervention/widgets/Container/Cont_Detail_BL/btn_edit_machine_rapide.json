@@ -12,13 +12,28 @@
     },
     {
       "key": "borderRadius"
+    },
+    {
+      "key": "isDisabled"
     }
   ],
-  "dynamicTriggerPathList": [],
+  "dynamicPropertyPathList": [
+    {
+      "key": "isDisabled"
+    },
+    {
+      "key": "onClick"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
   "iconAlign": "left",
   "iconName": "edit",
   "isDefaultClickDisabled": true,
-  "isDisabled": false,
+  "isDisabled": "{{ !Get_Detail_Intervention.data?.[0]?.ID_Machine }}",
   "isLoading": false,
   "isVisible": true,
   "key": "plvm9jjndi",
@@ -30,6 +45,7 @@
   "mobileRightColumn": 59,
   "mobileTopRow": 27,
   "needsErrorInfo": false,
+  "onClick": "{{\n  (async () => {\n    try {\n      await Get_Machine_Rapide.run();\n      await resetWidget('modal_edit_machine_rapide', true);\n      showModal('modal_edit_machine_rapide');\n    } catch (err) {\n      showAlert('Erreur chargement machine : ' + (err?.message || err), 'error');\n    }\n  })()\n}}",
   "originalBottomRow": 31,
   "originalTopRow": 27,
   "parentColumnSpace": 17.1875,

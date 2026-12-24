@@ -1,0 +1,9 @@
+UPDATE public."Parc_Materiel"
+SET
+  "Marque" = {{ Inp_edit_marque.text }},
+  "Modele" = {{ Inp_edit_modele.text }},
+  "N_Serie" = {{ Inp_edit_n_serie.text }},
+  "Type_Machine" = {{ Sel_edit_type_machine.selectedOptionValue }},
+  "Categorie_Materiel" = {{ Rad_edit_categorie_materiel.selectedOptionValue }},
+  "Notes_Techniques" = {{ Inp_edit_notes.text }}
+WHERE "ID_Machine" = {{ Get_Machine_Rapide.data?.[0]?.ID_Machine }};

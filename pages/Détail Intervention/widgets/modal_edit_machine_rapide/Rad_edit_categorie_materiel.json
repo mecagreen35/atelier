@@ -4,7 +4,7 @@
   "animateLoading": true,
   "bottomRow": 37,
   "boxShadow": "none",
-  "defaultOptionValue": "{{ Get_Materiel_Infos.data[0]?.Categorie_Materiel || \"4T\" }}",
+  "defaultOptionValue": "{{ Get_Machine_Rapide.data?.[0]?.Categorie_Materiel || \"\" }}",
   "dynamicBindingPathList": [
     {
       "key": "accentColor"

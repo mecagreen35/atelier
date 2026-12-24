@@ -37,7 +37,7 @@
   "mobileRightColumn": 63,
   "mobileTopRow": 18,
   "needsErrorInfo": false,
-  "onClick": "{{\n  Update_Materiel.run()\n    .then(() => {\n      showAlert('Machine mise à jour avec succès !', 'success');\n      closeModal('modal_edit_materiel');\n      Get_Materiel_Infos.run();\n    })\n    .catch((err) => {\n      showAlert('Erreur lors de la modification : ' + err.message, 'error');\n    });\n}}",
+  "onClick": "{{\n  (async () => {\n    if (!Get_Machine_Rapide.data?.[0]?.ID_Machine) {\n      showAlert('Aucune machine chargée.', 'warning');\n      return;\n    }\n    try {\n      await Update_Machine_Rapide.run();\n      closeModal('modal_edit_machine_rapide');\n      await Get_Detail_Intervention.run();\n      showAlert('Machine mise à jour avec succès !', 'success');\n    } catch (err) {\n      showAlert('Erreur lors de la modification : ' + (err?.message || err), 'error');\n    }\n  })()\n}}",
   "originalBottomRow": 112,
   "originalTopRow": 108,
   "parentId": "20k80aupwl",

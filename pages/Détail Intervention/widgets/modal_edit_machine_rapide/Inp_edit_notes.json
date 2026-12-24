@@ -5,7 +5,7 @@
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
   "bottomRow": 48,
   "boxShadow": "none",
-  "defaultText": "{{ Get_Materiel_Infos.data[0]?.Notes_Techniques || \"\" }}",
+  "defaultText": "{{ Get_Machine_Rapide.data?.[0]?.Notes_Techniques || \"\" }}",
   "dynamicBindingPathList": [
     {
       "key": "accentColor"

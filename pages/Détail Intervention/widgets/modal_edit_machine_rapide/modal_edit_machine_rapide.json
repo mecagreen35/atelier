@@ -80,7 +80,7 @@
   "mobileRightColumn": 41,
   "mobileTopRow": 43,
   "needsErrorInfo": false,
-  "onClose": "{{ resetWidget('modal_edit_client', true); }}",
+  "onClose": "{{ resetWidget('modal_edit_machine_rapide', true); }}",
   "parentColumnSpace": 8.125,
   "parentId": "0",
   "parentRowSpace": 10,
