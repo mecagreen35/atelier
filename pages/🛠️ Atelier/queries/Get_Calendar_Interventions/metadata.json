@@ -29,7 +29,7 @@
     ],
     "name": "Get_Calendar_Interventions",
     "pageId": "🛠️ Atelier",
-    "runBehaviour": "AUTOMATIC",
-    "userSetOnLoad": false
+    "runBehaviour": "MANUAL",
+    "userSetOnLoad": true
   }
 }

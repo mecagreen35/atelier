@@ -29,7 +29,7 @@
     ],
     "name": "Get_Creneau_Detail",
     "pageId": "🛠️ Atelier",
-    "runBehaviour": "AUTOMATIC",
-    "userSetOnLoad": false
+    "runBehaviour": "MANUAL",
+    "userSetOnLoad": true
   }
 }
