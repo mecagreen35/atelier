@@ -42,7 +42,7 @@
   "mobileRightColumn": 23,
   "mobileTopRow": 2,
   "needsErrorInfo": false,
-  "onClick": "navigateTo(\n  'http://n8n-aylz3ptk0o2myccjljffrq8n.57.128.185.249.sslip.io/webhook/impression-or?id_intervention=' + (Get_Detail_Intervention.data?.[0]?.ID_Intervention || '') + '&t=' + Date.now(),\n  {},\n  'NEW_WINDOW'\n)",
+  "onClick": "navigateTo(\n  'http://n8n-aylz3ptk0o2myccjljffrq8n.57.128.185.249.sslip.io/webhook/impression-or?id_intervention=' + Get_Detail_Intervention.data[0].ID_Intervention + '&t=' + Date.now(),\n  {},\n  'NEW_WINDOW'\n)",
   "originalBottomRow": 171,
   "originalTopRow": 165,
   "parentColumnSpace": 16.071484374999997,

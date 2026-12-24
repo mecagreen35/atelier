@@ -100,5 +100,5 @@ LEFT JOIN public."Parc_Materiel" pm ON i."ID_Machine" = pm."ID_Machine"
 LEFT JOIN public."ARTICLES" a_mach ON a_mach."ID_Article" = pm."ID_Article"
 LEFT JOIN public."DEVIS" d ON d."ID_INTERVENTION" = i."ID_Intervention" 
                            AND d."STATUT" NOT IN ('Archivé', 'Refusé')
-WHERE i."ID_Intervention" = {{ appsmith.URL.queryParams.id || appsmith.store.current_intervention_id }}
+WHERE i."ID_Intervention" = {{ appsmith.URL.queryParams.id }}
 LIMIT 1;

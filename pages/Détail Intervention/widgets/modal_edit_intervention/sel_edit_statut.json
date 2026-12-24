@@ -4,7 +4,7 @@
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
   "bottomRow": 13,
   "boxShadow": "none",
-  "defaultOptionValue": "{{ ((options, serverSideFiltering) => (  Get_Detail_Intervention.data?.[0]?.Statut || '' ))(sel_edit_statut.options, sel_edit_statut.serverSideFiltering) }}",
+  "defaultOptionValue": "{{ ((options, serverSideFiltering) => (  Get_Detail_Intervention.data[0].Statut ))(sel_edit_statut.options, sel_edit_statut.serverSideFiltering) }}",
   "dynamicBindingPathList": [
     {
       "key": "accentColor"

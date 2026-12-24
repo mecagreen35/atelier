@@ -5,7 +5,7 @@
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
   "bottomRow": 53,
   "boxShadow": "none",
-  "defaultText": "{{ Get_Detail_Intervention.data?.[0]?.Notes_Internes || '' }}",
+  "defaultText": "{{ Get_Detail_Intervention.data[0].Notes_Internes }}",
   "dynamicBindingPathList": [
     {
       "key": "accentColor"

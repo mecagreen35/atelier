@@ -43,7 +43,7 @@
   "responsiveBehavior": "fill",
   "rightColumn": 57,
   "shouldTruncate": false,
-  "text": "CLIENT : {{ Get_Detail_Intervention.data?.[0]?.Societe || [Get_Detail_Intervention.data?.[0]?.Nom, Get_Detail_Intervention.data?.[0]?.Prénom].filter(Boolean).join(' ') }} -- 📞 {{ Get_Detail_Intervention.data?.[0]?.Telephone || 'Non renseigné' }} -- {{ Get_Detail_Intervention.data?.[0]?.Adresse || '' }} {{ Get_Detail_Intervention.data?.[0]?.code_postal || '' }} {{ Get_Detail_Intervention.data?.[0]?.ville || '' }}",
+  "text": "CLIENT : {{ Get_Detail_Intervention.data[0].Societe || [Get_Detail_Intervention.data[0].Nom, Get_Detail_Intervention.data[0].Prénom].filter(Boolean).join(' ') }} -- 📞 {{ Get_Detail_Intervention.data[0].Telephone || 'Non renseigné' }} -- {{ Get_Detail_Intervention.data[0].Adresse || '' }} {{ Get_Detail_Intervention.data[0].code_postal || '' }} {{ Get_Detail_Intervention.data[0].ville || '' }}",
   "textAlign": "LEFT",
   "textColor": "#231F20",
   "topRow": 5,

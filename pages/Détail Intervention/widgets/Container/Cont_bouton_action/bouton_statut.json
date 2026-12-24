@@ -167,7 +167,7 @@
   ],
   "groupButtons": {
     "groupButton1": {
-      "buttonColor": "{{'#2563EB'}}",
+      "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
       "buttonType": "SIMPLE",
       "disabledWhenInvalid": false,
       "id": "groupButton1",
@@ -181,13 +181,13 @@
       "widgetId": ""
     },
     "groupButton2": {
-      "buttonColor": "{{'#D97706'}}",
+      "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
       "buttonType": "SIMPLE",
       "disabledWhenInvalid": false,
       "id": "groupButton2",
       "index": 2,
       "isDisabled": false,
-      "isVisible": "{{ Get_Detail_Intervention.data?.[0]?.Statut === 'En cours' }}",
+      "isVisible": "{{ Get_Detail_Intervention.data[0].Statut === 'En cours' }}",
       "label": "🧪 En Test",
       "menuItems": {},
       "onClick": "{{\n  Update_Statut.run({ nouveau_statut: 'EN TEST' })\n    .then(() => {\n      Get_Detail_Intervention.run();\n      showAlert('Statut mis à jour', 'success');\n    })\n    .catch(() => showAlert('Erreur lors de la mise à jour', 'error'));\n}}",
@@ -195,13 +195,13 @@
       "widgetId": ""
     },
     "groupButton3": {
-      "buttonColor": "{{'#0284C7'}}",
+      "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
       "buttonType": "SIMPLE",
       "disabledWhenInvalid": false,
       "id": "groupButton3",
       "index": 1,
       "isDisabled": false,
-      "isVisible": "{{ ['À Diagnostiquer', 'A REMONTER', 'Attente client', 'EN TEST'].includes(Get_Detail_Intervention.data?.[0]?.Statut) }}",
+      "isVisible": "{{ ['À Diagnostiquer', 'A REMONTER', 'Attente client', 'EN TEST'].includes(Get_Detail_Intervention.data[0].Statut) }}",
       "label": "🛠️ En cours",
       "menuItems": {
         "menuItem1": {
@@ -247,7 +247,7 @@
       "widgetId": ""
     },
     "groupButton3xf85srv7k": {
-      "buttonColor": "{{'#0891B2'}}",
+      "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
       "buttonType": "SIMPLE",
       "id": "groupButton3xf85srv7k",
       "index": 8,
@@ -263,7 +263,7 @@
       "widgetId": "1l9sgeulwj"
     },
     "groupButton4lfnzzdbwe": {
-      "buttonColor": "{{'#9333EA'}}",
+      "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
       "buttonType": "SIMPLE",
       "id": "groupButton4lfnzzdbwe",
       "index": 7,
@@ -279,13 +279,13 @@
       "widgetId": "g3o7fs8mui"
     },
     "groupButton8db3y5ugqt": {
-      "buttonColor": "{{'#9333EA'}}",
+      "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
       "buttonType": "SIMPLE",
       "id": "groupButton8db3y5ugqt",
       "index": 4,
       "isDisabled": false,
       "isSeparator": false,
-      "isVisible": "{{ ['En cours'].includes(Get_Detail_Intervention.data?.[0]?.Statut) }}",
+      "isVisible": "{{ ['En cours'].includes(Get_Detail_Intervention.data[0].Statut) }}",
       "itemType": "BUTTON",
       "label": "📜 Devis",
       "menuItems": {},
@@ -295,7 +295,7 @@
       "widgetId": "szj65jg10g"
     },
     "groupButton9je2rk6gd6": {
-      "buttonColor": "{{'#16A34A'}}",
+      "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
       "buttonType": "SIMPLE",
       "id": "groupButton9je2rk6gd6",
       "index": 3,
@@ -311,7 +311,7 @@
       "widgetId": "hoba1ntm49"
     },
     "groupButtond4rvpuefzi": {
-      "buttonColor": "{{'#EA580C'}}",
+      "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
       "buttonType": "SIMPLE",
       "id": "groupButtond4rvpuefzi",
       "index": 6,
@@ -327,7 +327,7 @@
       "widgetId": "ofg00ypr7b"
     },
     "groupButtonjv0k3mmoyy": {
-      "buttonColor": "{{'#7C3AED'}}",
+      "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
       "buttonType": "SIMPLE",
       "id": "groupButtonjv0k3mmoyy",
       "index": 9,
@@ -337,13 +337,13 @@
       "itemType": "BUTTON",
       "label": "📄 Voir le Devis",
       "menuItems": {},
-      "onClick": "{{ Get_Detail_Intervention.data?.[0]?.ID_Devis_Lie ? navigateTo('Détail Devis', { id: Get_Detail_Intervention.data[0].ID_Devis_Lie }) : null }}",
+      "onClick": "{{ navigateTo('Détail Devis', { id: Get_Detail_Intervention.data[0].ID_Devis_Lie }) }}",
       "placement": "CENTER",
       "variant": "filled",
       "widgetId": "ehqda49t6h"
     },
     "groupButtonkvbgqj89yu": {
-      "buttonColor": "{{'#DC2626'}}",
+      "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
       "buttonType": "SIMPLE",
       "id": "groupButtonkvbgqj89yu",
       "index": 5,
