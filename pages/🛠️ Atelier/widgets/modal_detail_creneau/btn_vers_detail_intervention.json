@@ -1,7 +1,7 @@
 {
   "animateLoading": true,
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-  "bottomRow": 5,
+  "bottomRow": 1,
   "bottomRowBeforeCollapse": 5,
   "boxShadow": "none",
   "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
@@ -46,7 +46,7 @@
   "mobileRightColumn": 58,
   "mobileTopRow": 1,
   "needsErrorInfo": false,
-  "onClick": "{{\n  (async function() {\n    await storeValue('tab_atelier_actif', '📅 Planning');\n    await storeValue('page_precedente', '🛠️ Atelier');\n    await navigateTo('Détail Intervention', { id: Get_Creneau_Detail.data[0].ID_Intervention });\n  })()\n}}",
+  "onClick": "{{\n  (async function() {\n    const idInterv = Get_Creneau_Detail.data[0].ID_Intervention;\n    await storeValue('current_intervention_id', idInterv);\n    await storeValue('tab_atelier_actif', '📅 Planning');\n    await storeValue('page_precedente', '🛠️ Atelier');\n    await navigateTo('Détail Intervention', { id: idInterv });\n  })()\n}}",
   "originalBottomRow": 5,
   "originalTopRow": 1,
   "parentColumnSpace": 10.28125,

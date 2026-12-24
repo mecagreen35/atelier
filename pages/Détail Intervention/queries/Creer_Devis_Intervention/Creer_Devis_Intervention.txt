@@ -1,1 +1,3 @@
-SELECT public.fn_creer_devis_depuis_intervention({{ appsmith.URL.queryParams.id }}) AS id_devis;
+SELECT public.fn_creer_devis_depuis_intervention(
+  {{ appsmith.URL.queryParams.id || appsmith.store.current_intervention_id }}
+) AS id_devis;

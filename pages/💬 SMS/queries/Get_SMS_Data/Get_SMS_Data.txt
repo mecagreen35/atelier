@@ -1,0 +1,4 @@
+SELECT public.fn_sms_get_interface(
+  $sms${{ Custom_SMS.model.search || "" }}$sms$,
+  NULLIF($sms${{ Custom_SMS.model.tel_actif || "" }}$sms$, '')
+) AS data;

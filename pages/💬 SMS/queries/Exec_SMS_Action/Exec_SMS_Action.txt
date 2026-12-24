@@ -1,0 +1,5 @@
+SELECT public.fn_sms_action(
+  $sms${{ Custom_SMS.model.action_type || "" }}$sms$,
+  $sms${{ JSON.stringify(Custom_SMS.model.action_payload || {}) }}$sms$::jsonb,
+  $sms${{ appsmith.user.name || appsmith.user.email || "Atelier" }}$sms$
+) AS res;

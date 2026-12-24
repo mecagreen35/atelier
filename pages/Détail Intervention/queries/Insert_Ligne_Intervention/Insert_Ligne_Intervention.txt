@@ -4,7 +4,7 @@ INSERT INTO public."v_lignes_interventions_detail" (
   "Quantite"
 )
 VALUES (
-  {{ appsmith.URL.queryParams.id }},
+  {{ appsmith.URL.queryParams.id || appsmith.store.current_intervention_id }},
   {{ sel_article.selectedOptionValue }},
   {{ inp_add_qte.text || 1 }}
 );

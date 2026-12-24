@@ -117,6 +117,10 @@
     {
       "id": "Détail Matériel",
       "isDefault": false
+    },
+    {
+      "id": "💬 SMS",
+      "isDefault": false
     }
   ],
   "unpublishedAppLayout": {

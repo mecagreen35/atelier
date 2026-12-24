@@ -1,4 +1,4 @@
-SELECT 
+SELECT
   i.*,
   c."Societe",
   c."Nom",
@@ -39,58 +39,6 @@ SELECT
     WHERE md."ID_Machine" = i."ID_Machine"
       AND md."Statut" = 'SUGGESTION_IA'
   ) AS "Nb_Suggestions_IA",
-  (
-    SELECT COUNT(*)
-    FROM public."Documents_Articles" da
-    WHERE pm."ID_Machine" IS NOT NULL
-      AND REGEXP_REPLACE(UPPER(COALESCE(pm."Modele", '')), '[^A-Z0-9]', '', 'g') <> ''
-      AND REGEXP_REPLACE(UPPER(COALESCE(da."Modele", '')), '[^A-Z0-9]', '', 'g') <> ''
-      AND NOT EXISTS (
-        SELECT 1 FROM public."Machines_Documents" md
-        WHERE md."ID_Machine" = i."ID_Machine" AND md."Statut" = 'VALIDE'
-      )
-      AND NOT EXISTS (
-        SELECT 1 FROM public."Documents_Articles" da_art
-        WHERE pm."ID_Article" IS NOT NULL
-          AND da_art."ID_Article" = pm."ID_Article"
-          AND NOT EXISTS (
-            SELECT 1 FROM public."Machines_Documents" md_r
-            WHERE md_r."ID_Machine" = i."ID_Machine"
-              AND md_r."ID_Document" = da_art."ID_Document"
-              AND md_r."Statut" = 'REJETE'
-          )
-      )
-      AND NOT EXISTS (
-        SELECT 1 FROM public."Machines_Documents" md
-        WHERE md."ID_Machine" = i."ID_Machine"
-          AND md."ID_Document" = da."ID_Document"
-      )
-      AND (
-        (
-          REGEXP_REPLACE(UPPER(COALESCE(da."Modele", '')), '[^A-Z0-9]', '', 'g')
-            = REGEXP_REPLACE(UPPER(COALESCE(pm."Modele", '')), '[^A-Z0-9]', '', 'g')
-          AND (
-            REGEXP_REPLACE(UPPER(COALESCE(pm."Marque", '')), '[^A-Z0-9]', '', 'g') = ''
-            OR REGEXP_REPLACE(UPPER(COALESCE(da."Marque", '')), '[^A-Z0-9]', '', 'g') = ''
-            OR REGEXP_REPLACE(UPPER(COALESCE(da."Marque", '')), '[^A-Z0-9]', '', 'g')
-               = REGEXP_REPLACE(UPPER(COALESCE(pm."Marque", '')), '[^A-Z0-9]', '', 'g')
-          )
-        )
-        OR (
-          REGEXP_REPLACE(UPPER(COALESCE(pm."Marque", '')), '[^A-Z0-9]', '', 'g') <> ''
-          AND REGEXP_REPLACE(UPPER(COALESCE(da."Marque", '')), '[^A-Z0-9]', '', 'g')
-              = REGEXP_REPLACE(UPPER(COALESCE(pm."Marque", '')), '[^A-Z0-9]', '', 'g')
-          AND LENGTH(REGEXP_REPLACE(UPPER(COALESCE(pm."Modele", '')), '[^A-Z0-9]', '', 'g')) >= 4
-          AND LENGTH(REGEXP_REPLACE(UPPER(COALESCE(da."Modele", '')), '[^A-Z0-9]', '', 'g')) >= 4
-          AND (
-            REGEXP_REPLACE(UPPER(COALESCE(da."Modele", '')), '[^A-Z0-9]', '', 'g')
-              LIKE REGEXP_REPLACE(UPPER(COALESCE(pm."Modele", '')), '[^A-Z0-9]', '', 'g') || '%'
-            OR REGEXP_REPLACE(UPPER(COALESCE(pm."Modele", '')), '[^A-Z0-9]', '', 'g')
-              LIKE REGEXP_REPLACE(UPPER(COALESCE(da."Modele", '')), '[^A-Z0-9]', '', 'g') || '%'
-          )
-        )
-      )
-  ) AS "Nb_Suppositions",
   COALESCE(NULLIF(TRIM(pm."Lien_Eclate"), ''), a_mach."Lien_Eclate") AS "Lien_Eclate",
   COALESCE(NULLIF(TRIM(pm."Type_Eclate"), ''), a_mach."Type_Eclate") AS "Type_Eclate",
   d."ID_DEVIS" AS "ID_Devis_Lie"
@@ -98,7 +46,7 @@ FROM public."Interventions" i
 LEFT JOIN public."Clients" c ON i."ID_Client" = c."ID_Client"
 LEFT JOIN public."Parc_Materiel" pm ON i."ID_Machine" = pm."ID_Machine"
 LEFT JOIN public."ARTICLES" a_mach ON a_mach."ID_Article" = pm."ID_Article"
-LEFT JOIN public."DEVIS" d ON d."ID_INTERVENTION" = i."ID_Intervention" 
+LEFT JOIN public."DEVIS" d ON d."ID_INTERVENTION" = i."ID_Intervention"
                            AND d."STATUT" NOT IN ('Archivé', 'Refusé')
-WHERE i."ID_Intervention" = {{ appsmith.URL.queryParams.id }}
+WHERE i."ID_Intervention" = {{ appsmith.URL.queryParams.id || appsmith.store.current_intervention_id }}
 LIMIT 1;
