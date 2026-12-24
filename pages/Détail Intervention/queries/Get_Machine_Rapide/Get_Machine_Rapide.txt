@@ -1,0 +1,11 @@
+SELECT
+  "ID_Machine",
+  "Marque",
+  "Modele",
+  "N_Serie",
+  "Type_Machine",
+  "Categorie_Materiel",
+  "Notes_Techniques"
+FROM public."Parc_Materiel"
+WHERE "ID_Machine" = {{ Get_Detail_Intervention.data?.[0]?.ID_Machine }}
+LIMIT 1;
