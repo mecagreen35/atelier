@@ -29,7 +29,7 @@
     ],
     "name": "Get_Machine_Rapide",
     "pageId": "Détail Intervention",
-    "runBehaviour": "MANUAL",
+    "runBehaviour": "AUTOMATIC",
     "userSetOnLoad": false
   }
 }
