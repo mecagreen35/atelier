@@ -1,0 +1,16 @@
+{
+  "gitSyncId": "6aeb33b78b4c3a79b682d0c2_813a55aa-eec1-4bda-bbb8-07a154873c9e",
+  "id": "Détail Commande Client_JS_Recherche_Catalogue",
+  "unpublishedCollection": {
+    "name": "JS_Recherche_Catalogue",
+    "pageId": "Détail Commande Client",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": [
+      {
+        "name": "timer",
+        "value": "null"
+      }
+    ]
+  }
+}

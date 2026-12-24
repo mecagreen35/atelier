@@ -73,3 +73,12 @@ Ton rôle est d'accélérer le développement sur :
      2. Action SQL/n8n éventuelle à répliquer en PROD plus tard.
      3. Check-list de test rapide (30 sec) dans Appsmith DEV après **Pull (`↓`)**.
      4. **Commande de rollback exacte en 1 ligne** prête à copier-coller : `git checkout <HASH_AVANT> -- <chemins modifiés> && git commit -m "Rollback ..." && git push origin DEV`
+
+## 7. Style de communication (OBLIGATOIRE)
+- Parle à l'utilisateur en français simple, comme à un gérant d'atelier : zéro jargon technique, pas de chemins de fichiers à rallonge, pas de détails JSON.
+- Fais tous les contrôles techniques (`jq empty`, `git diff`, vérifications de grille et de requêtes) en silence ; n'en parle que s'il y a un vrai blocage.
+- Pour le plan avant modification : 5 à 6 lignes maximum qui expliquent simplement ce qui va changer à l'écran, plus les éventuelles questions simples (avec un conseil). Attends le « OK ».
+- Pour le compte-rendu après push : 4 lignes maximum :
+  1. ✅ Ce qui est fait (1 phrase simple).
+  2. 👉 Ce que l'utilisateur doit faire dans Appsmith (ex : Pull `↓` et quoi tester).
+  3. ↩️ La commande de secours (rollback) en 1 bloc, sans explication autour.

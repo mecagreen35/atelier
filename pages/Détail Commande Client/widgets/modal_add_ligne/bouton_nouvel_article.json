@@ -13,6 +13,11 @@
       "key": "borderRadius"
     }
   ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
   "dynamicTriggerPathList": [
     {
       "key": "onClick"
@@ -30,7 +35,7 @@
   "mobileRightColumn": 61,
   "mobileTopRow": 8,
   "needsErrorInfo": false,
-  "onClick": "{{showModal(modal_add_article.name).then(() => {\n  Get_Fournisseurs.run();\n});}}",
+  "onClick": "{{\n  (async function() {\n    const texteSaisi = (sel_article.filterText || '').trim();\n    await storeValue('recherche_catalogue', texteSaisi);\n    await resetWidget('inp_recherche_profonde', true);\n    Get_Fournisseurs.run();\n    showModal('modal_add_article');\n    if (texteSaisi.length >= 2) {\n      Search_Catalogue_Profond.run();\n    }\n  })()\n}}",
   "parentColumnSpace": 6.9375,
   "parentId": "rzbewlob7w",
   "parentRowSpace": 10,
