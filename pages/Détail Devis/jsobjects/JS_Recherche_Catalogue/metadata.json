@@ -1,0 +1,16 @@
+{
+  "gitSyncId": "6aeb33b78b4c3a79b682d0c2_19b4af2d-1ff5-419e-aebc-46c38508603a",
+  "id": "Détail Devis_JS_Recherche_Catalogue",
+  "unpublishedCollection": {
+    "name": "JS_Recherche_Catalogue",
+    "pageId": "Détail Devis",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": [
+      {
+        "name": "timer",
+        "value": "null"
+      }
+    ]
+  }
+}
