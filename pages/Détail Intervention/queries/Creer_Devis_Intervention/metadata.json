@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "SELECT public.fn_creer_devis_depuis_intervention({{ appsmith.URL.queryParams.id }}) AS id_devis;",
+      "body": "SELECT public.fn_creer_devis_depuis_intervention(\n  {{ appsmith.URL.queryParams.id || appsmith.store.current_intervention_id }}\n) AS id_devis;",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [
