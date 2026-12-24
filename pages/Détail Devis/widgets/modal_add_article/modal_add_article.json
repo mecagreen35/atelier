@@ -1,14 +1,14 @@
 {
   "animateLoading": true,
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-  "bottomRow": 495,
+  "bottomRow": 88,
   "boxShadow": "none",
   "canEscapeKeyClose": true,
   "canOutsideClickClose": true,
   "children": [
     {
       "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-      "bottomRow": 460,
+      "bottomRow": 880,
       "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
       "canExtend": true,
       "detachFromLayout": true,
@@ -29,7 +29,7 @@
       "leftColumn": 0,
       "maxDynamicHeight": 9000,
       "minDynamicHeight": 4,
-      "minHeight": 240,
+      "minHeight": 650,
       "minWidth": 450,
       "mobileBottomRow": 240,
       "mobileLeftColumn": 0,
@@ -37,7 +37,7 @@
       "mobileTopRow": 0,
       "needsErrorInfo": false,
       "parentColumnSpace": 1,
-      "parentId": "fvq50d12j7",
+      "parentId": "6wc3u366fm",
       "parentRowSpace": 1,
       "renderMode": "CANVAS",
       "responsiveBehavior": "fill",
@@ -46,7 +46,7 @@
       "topRow": 0,
       "type": "CANVAS_WIDGET",
       "version": 1,
-      "widgetId": "kz6m76uc6f",
+      "widgetId": "5mr13k9db6",
       "widgetName": "Canvas17Copy"
     }
   ],
@@ -62,13 +62,14 @@
       "key": "onClose"
     }
   ],
-  "height": 460,
+  "height": 880,
   "isCanvas": true,
   "isLoading": false,
   "key": "3vaqalt0b6",
   "leftColumn": 20,
   "maxDynamicHeight": 9000,
   "minDynamicHeight": 24,
+  "minHeight": 880,
   "mobileBottomRow": 28,
   "mobileLeftColumn": 20,
   "mobileRightColumn": 44,
@@ -81,10 +82,10 @@
   "renderMode": "CANVAS",
   "rightColumn": 44,
   "shouldScrollContents": true,
-  "topRow": 35,
+  "topRow": 231,
   "type": "MODAL_WIDGET",
   "version": 2,
-  "widgetId": "fvq50d12j7",
+  "widgetId": "6wc3u366fm",
   "widgetName": "modal_add_article",
-  "width": 456
+  "width": 1094.3999999999999
 }

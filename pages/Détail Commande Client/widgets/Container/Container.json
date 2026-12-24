@@ -4,12 +4,12 @@
   "borderColor": "#E0DEDE",
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
   "borderWidth": "1",
-  "bottomRow": 185,
+  "bottomRow": 199,
   "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
   "children": [
     {
       "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-      "bottomRow": 1850,
+      "bottomRow": 1990,
       "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
       "canExtend": false,
       "containerStyle": "none",
@@ -75,7 +75,7 @@
   "mobileRightColumn": 43,
   "mobileTopRow": 446,
   "needsErrorInfo": false,
-  "originalBottomRow": 185,
+  "originalBottomRow": 199,
   "originalTopRow": 0,
   "parentColumnSpace": 16.912499999999998,
   "parentId": "0",
