@@ -50,10 +50,6 @@ WHERE
   (
     NOT {{ ['__ARCHIVES__', 'ARCHIVE', 'ARCHIVÉ'].includes(String(appsmith.store.filtre_famille_stock ?? '').toUpperCase().trim()) }}
     AND COALESCE(a."Statut_Ligne", 'Actif') = 'Actif'
-    AND (
-      {{ !String(appsmith.store.filtre_famille_stock ?? '').trim() }}
-      OR TRIM(a."Famille") = {{ String(appsmith.store.filtre_famille_stock ?? '').trim() }}
-    )
   )
 )
 ORDER BY a."Designation" ASC;
