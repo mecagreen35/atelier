@@ -15,6 +15,7 @@ SELECT
   END AS "Statut_Fiche",
   a."Stock_Alerte",
   a."Stock_Actuel",
+  COALESCE(s."Reservations_Physiques", 0) AS "Reservations_Physiques",
   COALESCE(s."Stock_Physique_Dispo", a."Stock_Actuel") AS "Stock_Disponible",
   COALESCE(s."Stock_Virtuel_Dispo", 0) AS "Stock_Virtuel",
   COALESCE(s."Capacite_Totale_Dispo", a."Stock_Actuel") AS "Capacite_Totale",
@@ -27,6 +28,9 @@ SELECT
   COALESCE(a."Taux_TVA", 20) AS "Taux_TVA",
   a."Methode_Calcul_Prix",
   a."Saisie_Marge",
+  COALESCE(a."Plus_Livrable", FALSE) AS "Plus_Livrable",
+  COALESCE(a."Statut_Ligne", 'Actif') AS "Statut_Ligne",
+  a."Fournisseur_Par_Defaut",
   f."Nom_Fournisseur",
   CASE
     WHEN a."Suivi_en_stock" = false THEN '🛠 Service / Prestation'

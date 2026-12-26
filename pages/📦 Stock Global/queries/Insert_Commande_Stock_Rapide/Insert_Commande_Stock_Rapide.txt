@@ -1,0 +1,25 @@
+INSERT INTO public."LIGNES_COMMANDES_ACHATS" (
+  "ID_Ligne_Achat",
+  "Source",
+  "ID_Article",
+  "Quantite_Commandee",
+  "ID_Fournisseur",
+  "Statut_Achat",
+  "Date_Demande",
+  "Prix_Achat",
+  "Prix_Vente_HT",
+  "Prix_Vente_TTC"
+)
+SELECT
+  gen_random_uuid()::text,
+  'STOCK',
+  a."ID_Article",
+  GREATEST(COALESCE(NULLIF({{ Number(this.params.quantite || 0) }}, 0), a."Qte_Reappro", 1), 1),
+  a."Fournisseur_Par_Defaut",
+  'À COMMANDER',
+  CURRENT_DATE,
+  COALESCE(a."Prix_Achat", 0),
+  COALESCE(a."Prix_Vente_HT", 0),
+  COALESCE(a."Prix_Vente_TTC", 0)
+FROM public."ARTICLES" a
+WHERE a."ID_Article" = {{ this.params.id_article }};
