@@ -1,0 +1,3 @@
+UPDATE public."ARTICLES"
+SET "Statut_Ligne" = {{ this.params.nouveau_statut === 'Archivé' ? 'Archivé' : 'Actif' }}
+WHERE "ID_Article" = {{ this.params.id_article }};

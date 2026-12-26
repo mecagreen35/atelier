@@ -1,0 +1,3 @@
+UPDATE public."ARTICLES"
+SET "Statut_Fiche" = {{ this.params.est_finalise ? 'true' : 'false' }}
+WHERE "ID_Article" = {{ this.params.id_article }};
