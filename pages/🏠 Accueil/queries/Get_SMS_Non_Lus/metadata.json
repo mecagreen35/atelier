@@ -1,11 +1,11 @@
 {
-  "gitSyncId": "6aeb33b78b4c3a79b682d0c2_22c07c96-7989-4a48-aef1-5cddf197fa6d",
-  "id": "🏠 Accueil_Query1",
+  "gitSyncId": "6aeb33b78b4c3a79b682d0c2_4bc12e4c-7431-4359-8a90-991d70c50dc5",
+  "id": "🏠 Accueil_Get_SMS_Non_Lus",
   "pluginId": "postgres-plugin",
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "SELECT * FROM auth.\"audit_log_entries\" LIMIT 10;",
+      "body": "SELECT COUNT(*)::int AS total\nFROM public.sms_messages\nWHERE direction = 'ENTRANT' AND lu = FALSE;",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [
@@ -22,9 +22,10 @@
       "name": "Untitled datasource 1",
       "pluginId": "postgres-plugin"
     },
-    "name": "Query1",
+    "dynamicBindingPathList": [],
+    "name": "Get_SMS_Non_Lus",
     "pageId": "🏠 Accueil",
-    "runBehaviour": "MANUAL",
-    "userSetOnLoad": false
+    "runBehaviour": "ON_PAGE_LOAD",
+    "userSetOnLoad": true
   }
 }

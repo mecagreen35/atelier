@@ -1,0 +1,131 @@
+WITH
+atelier_actifs AS (
+  SELECT *
+  FROM public.v_atelier_dashboard
+  WHERE UPPER(TRIM(COALESCE("Statut", ''))) NOT IN ('LIVRÉ.FACTURÉ', 'LIVRE.FACTURE', 'LIVRÉ / FACTURÉ', 'FACTURE', 'FACTURÉ')
+    AND LOWER(COALESCE("Statut", '')) NOT LIKE '%factur%'
+),
+kpi_atelier AS (
+  SELECT
+    COUNT(*)::int AS total_en_cours,
+    COUNT(*) FILTER (WHERE UPPER("Statut") ILIKE '%VÉRIFIER%' OR UPPER("Statut") ILIKE '%VERIFIER%' OR UPPER("Statut") ILIKE '%ACTION REQUISE%')::int AS a_verifier,
+    COUNT(*) FILTER (WHERE UPPER("Statut") ILIKE '%PIÈCE À COMMANDER%' OR UPPER("Statut") ILIKE '%PIECE A COMMANDER%')::int AS piece_a_cmd,
+    COUNT(*) FILTER (WHERE UPPER("Statut") ILIKE '%REMONTER%')::int AS a_remonter,
+    COUNT(*) FILTER (WHERE UPPER(TRIM("Statut")) IN ('PRÊT', 'PRET'))::int AS prets
+  FROM atelier_actifs
+),
+kpi_achats AS (
+  SELECT
+    COUNT(*) FILTER (WHERE UPPER(TRIM(COALESCE("Statut_Achat", ''))) IN ('À COMMANDER', 'A COMMANDER'))::int AS a_commander,
+    COUNT(*) FILTER (WHERE UPPER(TRIM(COALESCE("Statut_Achat", ''))) IN ('COMMANDÉ', 'COMMANDE', 'REÇU PARTIEL', 'RECU PARTIEL'))::int AS en_commande
+  FROM public."LIGNES_COMMANDES_ACHATS"
+),
+kpi_bl AS (
+  SELECT
+    COUNT(*) FILTER (WHERE ("Statut_Facturation" ILIKE '%à facturer%' OR "Statut_Facturation" ILIKE '%a facturer%') AND "ID_Facture" IS NULL)::int AS bl_a_facturer,
+    COUNT(*) FILTER (WHERE UPPER(TRIM(COALESCE("Statut_Facturation", ''))) IN ('FACTURÉ', 'FACTURE') AND COALESCE("Reste_A_Payer", 0) > 0.01)::int AS factures_impayees,
+    COALESCE(ROUND(SUM(CASE WHEN UPPER(TRIM(COALESCE("Statut_Facturation", ''))) IN ('FACTURÉ', 'FACTURE') AND COALESCE("Reste_A_Payer", 0) > 0.01 THEN "Reste_A_Payer" ELSE 0 END)::numeric, 2), 0) AS montant_impayes
+  FROM public."BONS_DE_LIVRAISON"
+),
+kpi_devis AS (
+  SELECT COUNT(*)::int AS devis_en_cours
+  FROM public."DEVIS"
+  WHERE UPPER(TRIM(COALESCE("STATUT", ''))) NOT IN ('FACTURÉ', 'FACTURE', 'REFUSÉ', 'REFUSE', 'ARCHIVÉ', 'ARCHIVE', 'ACCEPTÉ / TRANSFORMÉ', 'ACCEPTE / TRANSFORME')
+    AND COALESCE("STATUT", '') NOT ILIKE '%ARCHIV%'
+),
+kpi_cmd_clients AS (
+  SELECT COUNT(*)::int AS cmd_clients_actives
+  FROM public."COMMANDES_CLIENTS"
+  WHERE UPPER(TRIM(COALESCE("Statut", ''))) NOT IN ('FACTURÉ', 'FACTURE', 'LIVRÉ', 'LIVRE', 'LIVRÉ.FACTURÉ', 'TRANSFÉRÉ EN BL', 'ANNULÉ', 'ANNULE')
+    AND COALESCE("Statut", '') NOT ILIKE '%factur%'
+),
+kpi_stock AS (
+  SELECT
+    COUNT(*) FILTER (
+      WHERE COALESCE("Suivi_en_stock", true) = true
+        AND (
+          COALESCE("Stock_Actuel", 0) < 0
+          OR (
+            COALESCE(NULLIF(TRIM("Stock_Alerte"), '')::numeric, 0) > 0
+            AND COALESCE("Stock_Actuel", 0) <= COALESCE(NULLIF(TRIM("Stock_Alerte"), '')::numeric, 0)
+          )
+        )
+    )::int AS stock_alerte,
+    COUNT(*) FILTER (WHERE COALESCE("Statut_Fiche"::text, '') NOT IN ('true', 't', '1', 'Finalisé'))::int AS fiches_rapides
+  FROM public."ARTICLES"
+  WHERE COALESCE("Statut_Ligne", 'Actif') = 'Actif'
+),
+kpi_loc AS (
+  SELECT
+    (SELECT COUNT(*)::int FROM public.v_suivi_flotte_location WHERE "Besoin_Controle_Retour" = true) AS loc_a_controler,
+    (SELECT COUNT(*)::int FROM public."BONS_DE_LOCATION" WHERE UPPER(TRIM(COALESCE("Statut", ''))) IN ('EN COURS', 'EN_COURS', 'RESERVATION', 'RÉSERVATION')) AS loc_actives
+),
+creneaux_jour AS (
+  SELECT COALESCE(jsonb_agg(to_jsonb(t)), '[]'::jsonb) AS items
+  FROM (
+    SELECT
+      c."ID_Creneau",
+      c."ID_Intervention",
+      COALESCE(i."N° OR", '') AS num_or,
+      COALESCE(c."Type_Creneau", 'Créneau') AS type_creneau,
+      TO_CHAR(c."Date_Debut" AT TIME ZONE 'Europe/Paris', 'DD/MM HH24:MI') AS heure_debut,
+      COALESCE(e."Prenom", 'Non assigné') AS mecano,
+      COALESCE(NULLIF(TRIM(cl."Societe"), ''), TRIM(COALESCE(cl."Nom", '') || ' ' || COALESCE(cl."Prénom", '')), c."Commentaire", 'Intervention planifiée') AS titre
+    FROM public."CRENEAUX_INTERVENTIONS" c
+    LEFT JOIN public."Interventions" i ON i."ID_Intervention" = c."ID_Intervention"
+    LEFT JOIN public."Clients" cl ON cl."ID_Client" = i."ID_Client"
+    LEFT JOIN public."Employes" e ON e."ID_Employe" = c."ID_Employe"
+    WHERE c."Date_Debut"::date BETWEEN CURRENT_DATE AND CURRENT_DATE + INTERVAL '2 days'
+      AND c."Date_Fin" >= NOW() - INTERVAL '2 hours'
+    ORDER BY c."Date_Debut" ASC
+    LIMIT 6
+  ) t
+),
+top_atelier AS (
+  SELECT COALESCE(jsonb_agg(to_jsonb(t)), '[]'::jsonb) AS items
+  FROM (
+    SELECT
+      "ID_Intervention" AS id_intervention,
+      COALESCE("N° OR", '-') AS num_or,
+      COALESCE("Statut", '') AS statut,
+      COALESCE("Priorité", 'Normal') AS priorite,
+      COALESCE("Client_Affichage", '') AS client,
+      COALESCE("Machine", '') AS machine,
+      COALESCE("Mecano_Nom", 'Non assigné') AS mecano,
+      "Date_Entree" AS date_entree
+    FROM atelier_actifs
+    ORDER BY
+      CASE
+        WHEN UPPER("Statut") ILIKE '%ACTION REQUISE%' THEN 1
+        WHEN UPPER("Statut") ILIKE '%VÉRIFIER%' OR UPPER("Statut") ILIKE '%VERIFIER%' THEN 2
+        WHEN UPPER("Statut") ILIKE '%PIÈCE À COMMANDER%' OR UPPER("Statut") ILIKE '%PIECE A COMMANDER%' THEN 3
+        WHEN UPPER("Statut") ILIKE '%REMONTER%' THEN 4
+        WHEN UPPER("Statut") ILIKE '%EN COURS%' THEN 5
+        WHEN UPPER("Statut") ILIKE '%DIAGNOSTIQUER%' THEN 6
+        ELSE 10
+      END ASC,
+      COALESCE("Score_Priorite", 0) DESC,
+      "Date_Entree" ASC NULLS LAST
+    LIMIT 8
+  ) t
+)
+SELECT jsonb_build_object(
+  'atelier_total', (SELECT total_en_cours FROM kpi_atelier),
+  'atelier_a_verifier', (SELECT a_verifier FROM kpi_atelier),
+  'atelier_piece_a_cmd', (SELECT piece_a_cmd FROM kpi_atelier),
+  'atelier_a_remonter', (SELECT a_remonter FROM kpi_atelier),
+  'atelier_prets', (SELECT prets FROM kpi_atelier),
+  'achats_a_commander', (SELECT a_commander FROM kpi_achats),
+  'achats_en_commande', (SELECT en_commande FROM kpi_achats),
+  'bl_a_facturer', (SELECT bl_a_facturer FROM kpi_bl),
+  'factures_impayees', (SELECT factures_impayees FROM kpi_bl),
+  'montant_impayes', (SELECT montant_impayes FROM kpi_bl),
+  'devis_en_cours', (SELECT devis_en_cours FROM kpi_devis),
+  'cmd_clients_actives', (SELECT cmd_clients_actives FROM kpi_cmd_clients),
+  'stock_alerte', (SELECT stock_alerte FROM kpi_stock),
+  'fiches_rapides', (SELECT fiches_rapides FROM kpi_stock),
+  'loc_a_controler', (SELECT loc_a_controler FROM kpi_loc),
+  'loc_actives', (SELECT loc_actives FROM kpi_loc),
+  'creneaux', (SELECT items FROM creneaux_jour),
+  'priorites_atelier', (SELECT items FROM top_atelier)
+) AS dashboard;
