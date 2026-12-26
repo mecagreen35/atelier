@@ -24,6 +24,9 @@ SELECT
   END AS "Prix_Achat",
   a."Prix_Vente_HT",
   a."Prix_Vente_TTC",
+  COALESCE(a."Taux_TVA", 20) AS "Taux_TVA",
+  a."Methode_Calcul_Prix",
+  a."Saisie_Marge",
   f."Nom_Fournisseur",
   CASE
     WHEN a."Suivi_en_stock" = false THEN '🛠 Service / Prestation'
@@ -34,19 +37,19 @@ FROM public."ARTICLES" a
 LEFT JOIN public."FOURNISSEURS" f ON f."ID_Fournisseur" = a."Fournisseur_Par_Defaut"
 LEFT JOIN public."VUE_STOCK_SYNTHESE" s ON a."ID_Article" = s."ID_Article"
 WHERE
+(
   (
-    (
-      {{ ['__ARCHIVES__', 'ARCHIVE', 'ARCHIVÉ'].includes((Select_Filtre_Famille.selectedOptionValue || '').toUpperCase().trim()) }}
-      AND a."Statut_Ligne" = 'Archivé'
-    )
-    OR
-    (
-      NOT {{ ['__ARCHIVES__', 'ARCHIVE', 'ARCHIVÉ'].includes((Select_Filtre_Famille.selectedOptionValue || '').toUpperCase().trim()) }}
-      AND COALESCE(a."Statut_Ligne", 'Actif') = 'Actif'
-      AND (
-        {{ !Select_Filtre_Famille.selectedOptionValue }}
-        OR a."Famille" = {{ Select_Filtre_Famille.selectedOptionValue }}
-      )
+    {{ ['__ARCHIVES__', 'ARCHIVE', 'ARCHIVÉ'].includes(String(appsmith.store.filtre_famille_stock ?? '').toUpperCase().trim()) }}
+    AND a."Statut_Ligne" = 'Archivé'
+  )
+  OR
+  (
+    NOT {{ ['__ARCHIVES__', 'ARCHIVE', 'ARCHIVÉ'].includes(String(appsmith.store.filtre_famille_stock ?? '').toUpperCase().trim()) }}
+    AND COALESCE(a."Statut_Ligne", 'Actif') = 'Actif'
+    AND (
+      {{ !String(appsmith.store.filtre_famille_stock ?? '').trim() }}
+      OR a."Famille" = {{ String(appsmith.store.filtre_famille_stock ?? '').trim() }}
     )
   )
+)
 ORDER BY a."Designation" ASC;

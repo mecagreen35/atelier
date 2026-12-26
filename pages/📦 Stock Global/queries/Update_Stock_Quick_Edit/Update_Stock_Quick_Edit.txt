@@ -1,0 +1,24 @@
+UPDATE public."ARTICLES"
+SET
+  "Code_Barre" = NULLIF(TRIM({{ this.params.code_barre ?? '' }}), ''),
+  "Stock_Alerte" = {{ Number(this.params.stock_alerte || 0) }},
+  "Qte_Reappro" = GREATEST(COALESCE({{ Number(this.params.qte_reappro || 1) }}, 1), 1),
+  "Anciennes_References" = NULLIF(TRIM({{ this.params.anciennes_references ?? '' }}), ''),
+  "Prix_Achat" = CASE
+    WHEN UPPER(TRIM(COALESCE("Famille", ''))) IN ('SERVICE', 'FORFAIT', 'FORFAITS', 'MAIN D''OEUVRE') THEN "Prix_Achat"
+    WHEN {{ this.params.prix_achat !== null && this.params.prix_achat !== undefined && String(this.params.prix_achat).trim() !== '' }}
+      THEN {{ Number(String(this.params.prix_achat ?? 0).replace(',', '.')) }}
+    ELSE "Prix_Achat"
+  END,
+  "Methode_Calcul_Prix" = {{ this.params.methode_calcul_prix === 'Par Prix HT' ? 'Par Prix HT' : 'Par Marge' }},
+  "Saisie_Marge" = CASE
+    WHEN {{ this.params.methode_calcul_prix === 'Par Marge' }}
+      THEN NULLIF(TRIM({{ String(this.params.saisie_marge ?? '').replace(',', '.') }}), '')
+    ELSE "Saisie_Marge"::text
+  END,
+  "Saisie_Prix_HT" = CASE
+    WHEN {{ this.params.methode_calcul_prix === 'Par Prix HT' }}
+      THEN {{ Number(String(this.params.saisie_prix_ht ?? 0).replace(',', '.')) }}
+    ELSE "Saisie_Prix_HT"
+  END
+WHERE "ID_Article" = {{ this.params.id_article }};
