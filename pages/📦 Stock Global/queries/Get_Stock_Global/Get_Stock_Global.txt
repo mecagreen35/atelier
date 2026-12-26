@@ -52,7 +52,7 @@ WHERE
     AND COALESCE(a."Statut_Ligne", 'Actif') = 'Actif'
     AND (
       {{ !String(appsmith.store.filtre_famille_stock ?? '').trim() }}
-      OR a."Famille" = {{ String(appsmith.store.filtre_famille_stock ?? '').trim() }}
+      OR TRIM(a."Famille") = {{ String(appsmith.store.filtre_famille_stock ?? '').trim() }}
     )
   )
 )

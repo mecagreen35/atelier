@@ -1,0 +1,3 @@
+SELECT COUNT(*)::int AS total
+FROM public.sms_messages
+WHERE direction = 'ENTRANT' AND lu = FALSE;
